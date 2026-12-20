@@ -11,7 +11,7 @@ src={
  'h-2026':'/home/claude/onharu/images/CR01.jpg',
  'h-2025':M+'cast/CA01.webp',
  'h-2024':'/home/claude/maru-air/images/careers/culture/CC-08.webp',
- 'h-next':'/home/claude/onharu/images/AB02.jpg',
+ 'h-next':'/home/claude/maru-air/images/careers/culture/CC-10.webp',
  'wide':'/home/claude/maru-air/images/careers/culture/CC-05.webp',
 }
 def load(p,k):
