@@ -158,43 +158,26 @@
   .structure .label{color:#aeb3b9}
   .structure .sec-h{color:#fff}
   .structure .lead{margin-top:18px;font-size:17px;color:#9aa0a6;max-width:560px}
-  .cn-wrap{margin-top:64px;margin-right:calc(50% - 50vw)}
-  .cn-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:4px 32px 8px 0;scrollbar-width:none;outline:none}
-  .cn-track::-webkit-scrollbar{display:none}
-  .cn{flex:0 0 360px;aspect-ratio:4/5;scroll-snap-align:start;border-radius:28px;background:#fff;color:var(--ink);padding:28px 28px 30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-  .cn-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.08em;color:#9aa0a6}
-  .cn h3{margin-top:44px;font-size:30px;line-height:1.3;font-weight:800;letter-spacing:-.035em}
-  .cn-foot{margin-top:auto;font-size:15px;line-height:1.6;color:var(--sub)}
-  .cn-cover{background:var(--green);color:#fff}
-  .cn-cover .cn-top,.cn-cover .cn-foot{color:rgba(255,255,255,.8)}
-  .cn-cover h3{margin-top:auto;font-size:40px;line-height:1.2}
-  .cn-cover .cn-foot{margin-top:18px}
-  .cn-box{margin-top:28px;border-radius:18px;padding:18px 20px}
-  .cn-box b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em}
-  .cn-box small{display:block;margin-top:2px;font-size:14px;font-weight:600;opacity:.85}
-  .cn-green{background:var(--green);color:#fff}
-  .cn-list{list-style:none;margin-top:auto;display:grid;gap:10px}
-  .cn-list li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:16px 18px}
-  .cn-list i{width:12px;height:12px;border-radius:50%;flex:none}
-  .cn-list b{font-size:18px;font-weight:700;letter-spacing:-.02em}
-  .cn-list small{margin-left:auto;font-size:14px;font-weight:600;color:#8b9096}
-  .cn-soon{background:#2a2d31;color:#fff}
-  .cn-soon .cn-top{color:#8b9096}
-  .cn-soon .cn-foot{color:#aeb3b9}
-  .cn-tag{position:absolute;right:28px;top:56px;font-style:normal;font-size:12px;font-weight:700;color:#7fd7b1;border:1px solid rgba(127,215,177,.5);border-radius:99px;padding:3px 11px}
-  .cn-flow{margin-top:24px;display:grid;justify-items:start;gap:6px}
-  .cn-flow span:not(.cn-down){border:1.5px dashed #5b6169;border-radius:14px;padding:11px 16px;font-size:16px;font-weight:700}
-  .cn-down{color:#6b7076;font-weight:700;padding-left:18px}
-  .cn-end{background:#eaf5ef}
-  .cn-values{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px}
-  .cn-values span{background:#fff;color:var(--green);border-radius:12px;padding:10px 16px;font-size:17px;font-weight:800}
-  .cn-ctrl{display:flex;align-items:center;gap:14px;margin-top:28px;padding-right:32px;max-width:var(--max)}
-  .cn-bar{flex:1;max-width:420px;height:2px;background:#34383d;border-radius:2px;overflow:hidden}
-  .cn-bar i{display:block;height:100%;width:16.6%;background:#fff;transition:transform .3s,width .3s}
-  .cn-num{font-size:14px;font-weight:600;color:#8b9096;min-width:44px}
-  .cn-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid #3a3f45;display:grid;place-items:center;color:#fff;transition:background .2s}
-  .cn-ctrl button:hover{background:#2a2d31}
-  .cn-ctrl svg{width:18px;height:18px}
+  .tree{margin-top:72px;--ln:#3a3f45}
+  .t-root{display:flex;justify-content:center;position:relative;padding-bottom:36px}
+  .t-root::after{content:"";position:absolute;left:50%;bottom:0;height:36px;border-left:2px solid var(--ln)}
+  .t-cols{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:36px}
+  .t-cols::before{content:"";position:absolute;top:0;left:calc((100% - 48px)/6);right:calc((100% - 48px)/6);border-top:2px solid var(--ln)}
+  .t-col{position:relative;display:flex;flex-direction:column;gap:12px}
+  .t-col::before{content:"";position:absolute;left:50%;top:-36px;height:36px;border-left:2px solid var(--ln)}
+  .t-head{text-align:center;font-size:14px;font-weight:600;color:#8b9096;margin-bottom:6px}
+  .t-head b{display:block;color:#d6d9dc;font-size:15px;font-weight:700;letter-spacing:.02em}
+  .node{position:relative;background:#222528;border:1px solid #34383d;border-radius:22px;padding:22px 24px 24px;overflow:hidden}
+  .node[style*="--c"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+  .node small{display:block;font-size:13px;font-weight:600;color:#8b9096}
+  .node b{display:block;margin-top:4px;font-size:21px;font-weight:800;letter-spacing:-.025em}
+  .node p{margin-top:8px;font-size:14px;line-height:1.6;color:#aeb3b9}
+  .n-root{width:min(360px,100%);background:var(--green);border-color:var(--green);text-align:center}
+  .n-root small,.n-root p{color:rgba(255,255,255,.82)}
+  .n-root b{font-size:30px}
+  .n-soon{background:transparent;border:1.5px dashed #5b6169}
+  .node em{position:absolute;right:18px;top:18px;font-style:normal;font-size:12px;font-weight:700;color:#7fd7b1;border:1px solid rgba(127,215,177,.5);border-radius:99px;padding:3px 10px}
+  .t-link{height:22px;margin:-12px auto;border-left:2px dashed #5b6169}
 
   /* 8. Leaders */
   .leaders{padding:180px 0 160px}
@@ -269,12 +252,14 @@
     .vside{display:none}
     .m-label{display:inline-flex;margin-top:28px}
     .structure{padding:100px 0}
-    .cn-wrap{margin-top:40px}
-    .cn{flex-basis:78vw;padding:24px 22px 26px}
-    .cn h3{font-size:26px;margin-top:34px}
-    .cn-cover h3{font-size:34px;margin-top:auto}
-    .cn-track{padding-right:22px}
-    .cn-ctrl{padding-right:22px}
+    .tree{margin-top:48px}
+    .t-root{justify-content:flex-start;padding-bottom:28px}
+    .t-root::after{left:28px;height:28px}
+    .n-root{text-align:left}
+    .t-cols{grid-template-columns:1fr;gap:32px;padding:0 0 0 28px;margin-left:28px;border-left:2px solid var(--ln)}
+    .t-cols::before{display:none}
+    .t-col::before{left:-28px;top:12px;width:20px;height:0;border-left:0;border-top:2px solid var(--ln)}
+    .t-head{text-align:left}
     .leaders{padding:110px 0 100px}
     .lgrid{grid-template-columns:1fr;margin-top:40px}
     .people{grid-template-columns:1fr 1fr;gap:36px 14px}
@@ -476,54 +461,33 @@
       <h2 class="sec-h bl">하나의 지주회사,<br>분명한 구조</h2>
       <p class="lead rv">온마루 지주회사 아래에 계열사가 있고, 병원과 학교는 각각 의료재단과 학교법인이 맡습니다.</p>
 
-      <div class="cn-wrap rv">
-        <div class="cn-track" id="cnTrack" tabindex="0" aria-label="그룹 안내 카드뉴스">
-          <article class="cn cn-cover">
-            <div class="cn-top"><span>ONMARU GROUP GUIDE</span><span>01/06</span></div>
-            <h3>한눈에 보는<br>온마루 그룹</h3>
-            <p class="cn-foot">하나의 지주회사와 세 계열사,<br>그리고 함께할 두 곳</p>
-          </article>
-          <article class="cn">
-            <div class="cn-top"><span>HOLDINGS</span><span>02/06</span></div>
-            <h3>모든 계열사는<br>온마루 지주회사 아래에<br>있습니다</h3>
-            <div class="cn-box cn-green"><b>온마루</b><small>지주회사 · 2026년 1월 출범</small></div>
-            <p class="cn-foot">대표 백승연</p>
-          </article>
-          <article class="cn">
-            <div class="cn-top"><span>AFFILIATES</span><span>03/06</span></div>
-            <h3>지금 함께하는<br>계열사 세 곳</h3>
-            <ul class="cn-list">
-              <li><i style="background:var(--onharu)"></i><b>온하루</b><small>교육</small></li>
-              <li><i style="background:var(--mode)"></i><b>MODE 매거진</b><small>소셜</small></li>
-              <li><i style="background:var(--maru)"></i><b>마루에어</b><small>항공</small></li>
-            </ul>
-          </article>
-          <article class="cn cn-soon">
-            <div class="cn-top"><span>MEDICAL</span><span>04/06</span></div>
-            <em class="cn-tag">합류 예정</em>
-            <h3>병원은 의료재단이<br>맡습니다</h3>
-            <div class="cn-flow"><span>온마루 의료재단</span><span class="cn-down" aria-hidden="true">↓</span><span>새봄대학교병원</span></div>
-            <p class="cn-foot">대학병원의 모습은 그대로 두고,<br>의료재단이 대학과 함께 운영합니다.</p>
-          </article>
-          <article class="cn cn-soon">
-            <div class="cn-top"><span>EDUCATION</span><span>05/06</span></div>
-            <em class="cn-tag">합류 예정</em>
-            <h3>학교는 학교법인이<br>맡습니다</h3>
-            <div class="cn-flow"><span>온마루 학교법인</span><span class="cn-down" aria-hidden="true">↓</span><span>새봄대학교</span></div>
-            <p class="cn-foot">온마루가 세운 학교법인이<br>새봄대학교를 운영합니다.</p>
-          </article>
-          <article class="cn cn-end">
-            <div class="cn-top"><span>ONE MIND</span><span>06/06</span></div>
-            <h3>계열사를 잇는 건<br>같은 마음입니다</h3>
-            <div class="cn-values"><span>안전</span><span>투명함</span><span>배려</span></div>
-            <p class="cn-foot">계열사끼리 따로 묶지 않고,<br>그룹 공통 가치로 함께합니다.</p>
+      <div class="tree rv">
+        <div class="t-root">
+          <article class="node n-root">
+            <small>Holdings · 지주회사</small>
+            <b>온마루</b>
+            <p>2026년 1월 출범 · 대표 백승연</p>
           </article>
         </div>
-        <div class="cn-ctrl">
-          <div class="cn-bar"><i id="cnBar"></i></div>
-          <span class="cn-num" id="cnNum">1 / 6</span>
-          <button id="cnPrev" aria-label="이전 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
-          <button id="cnNext" aria-label="다음 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="t-cols">
+          <div class="t-col">
+            <div class="t-head"><b>Affiliates</b>계열사</div>
+            <article class="node" style="--c:var(--onharu)"><small>교육</small><b>온하루</b><p>유치원·초등학생 교육 플랫폼</p></article>
+            <article class="node" style="--c:var(--mode)"><small>소셜</small><b>MODE 매거진</b><p>모바일 패션 매거진</p></article>
+            <article class="node" style="--c:#4f7bd1"><small>항공</small><b>마루에어</b><p>A321neo · 보잉 787-9</p></article>
+          </div>
+          <div class="t-col">
+            <div class="t-head"><b>Medical</b>의료 · 합류 예정</div>
+            <article class="node n-mid"><small>재단</small><b>온마루 의료재단</b><p>병원 운영을 맡는 재단</p></article>
+            <div class="t-link" aria-hidden="true"></div>
+            <article class="node n-soon"><em>합류 예정</em><small>소아 중점 대학병원</small><b>새봄대학교병원</b><p>대학병원의 모습은 그대로 두고, 의료재단이 대학과 함께 운영합니다.</p></article>
+          </div>
+          <div class="t-col">
+            <div class="t-head"><b>Education</b>교육 · 합류 예정</div>
+            <article class="node n-mid"><small>학교법인</small><b>온마루 학교법인</b><p>온마루가 세운 학교법인</p></article>
+            <div class="t-link" aria-hidden="true"></div>
+            <article class="node n-soon"><em>합류 예정</em><small>대학교</small><b>새봄대학교</b><p>온마루 학교법인이 운영합니다.</p></article>
+          </div>
         </div>
       </div>
     </div>
@@ -635,22 +599,6 @@
   document.getElementById('prev').addEventListener('click',function(){show(cur-1)});
   document.getElementById('next').addEventListener('click',function(){show(cur+1)});
 
-
-  // 그룹 안내 카드뉴스
-  var tr=document.getElementById('cnTrack'), items=[].slice.call(tr.querySelectorAll('.cn')), bar=document.getElementById('cnBar'), num=document.getElementById('cnNum');
-  function step(){ return items[1].offsetLeft-items[0].offsetLeft; }
-  function cnUpdate(){
-    var i=Math.round(tr.scrollLeft/step()); var max=tr.scrollWidth-tr.clientWidth;
-    if(tr.scrollLeft>=max-4) i=items.length-1;
-    i=Math.max(0,Math.min(items.length-1,i));
-    num.textContent=(i+1)+' / '+items.length;
-    bar.style.width=(100/items.length)+'%'; bar.style.transform='translateX('+(i*100)+'%)';
-  }
-  tr.addEventListener('scroll',function(){requestAnimationFrame(cnUpdate)},{passive:true});
-  document.getElementById('cnPrev').addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'})});
-  document.getElementById('cnNext').addEventListener('click',function(){tr.scrollBy({left:step(),behavior:reduce?'auto':'smooth'})});
-  tr.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ tr.scrollBy({left:(e.key==='ArrowRight'?1:-1)*step(),behavior:'smooth'}); e.preventDefault(); } });
-  cnUpdate();
 
   // 스크롤: 헤더 배경, 사진 패럴랙스, 그룹 제목 흐려지기
   var hd=document.getElementById('hd');
