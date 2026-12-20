@@ -94,7 +94,7 @@
   .history{padding:60px 0 200px}
   .history h2,.sec-h{margin-top:26px;font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
   .tabs{margin-top:72px;display:flex;align-items:center;gap:24px;border-top:1px solid var(--line)}
-  .tablist{flex:1;display:grid;grid-template-columns:repeat(4,1fr)}
+  .tablist{flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
   .tab{position:relative;text-align:left;padding:22px 0 0;font-size:clamp(17px,1.6vw,22px);font-weight:600;color:#d1d4d8;transition:color .3s}
   .tab::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--ink);transition:width .5s cubic-bezier(.2,.7,.2,1)}
   .tab[aria-selected="true"]{color:var(--ink)}
@@ -143,11 +143,9 @@
   .card .mark small{display:block;margin-top:6px;font-size:15px;font-weight:600;opacity:.85}
   .card p{position:absolute;left:28px;right:28px;bottom:34px;text-align:center;font-size:15px;line-height:1.6;color:rgba(255,255,255,.92)}
   .c-onharu{--c:var(--onharu)} .c-mode{--c:var(--mode)} .c-maru{--c:var(--maru)}
-  .card.soon{background:var(--ink);aspect-ratio:5/4}
-  .card.soon::after{display:none}
-  .card.soon .mark{top:26%}
-  .card.soon .mark b{font-size:clamp(24px,2.2vw,30px)}
-  .card.soon .tag{position:absolute;left:50%;top:28px;transform:translateX(-50%);font-size:13px;font-weight:700;color:#7fd7b1;border:1px solid rgba(127,215,177,.5);border-radius:99px;padding:4px 12px;white-space:nowrap}
+  .c-saebom{--c:#2B7470}
+  .card.c-saebom{background:linear-gradient(165deg,#6FBDB6 0%,#2B7470 58%,#1D5552 100%)}
+  .card.c-saebom::after{background:linear-gradient(180deg,rgba(0,0,0,.06) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.22) 100%)}
 
   /* 5. 와이드 사진 */
   .wide{position:relative;height:min(78vh,760px);overflow:hidden}
@@ -192,7 +190,6 @@
   .p-maru .ph{background:linear-gradient(160deg,#1d4c99,var(--maru))}
   .p-mode .ph{background:linear-gradient(160deg,#c09a87,#7d5644)}
   .p-onharu .ph{background:linear-gradient(160deg,#5b84e0,#2448a3)}
-  .p-soon .ph{background:linear-gradient(160deg,#3a3e43,#141618)}
   .ph em{position:absolute;left:20px;top:20px;z-index:1;font-style:normal;font-size:13px;font-weight:700;letter-spacing:0;color:#7fd7b1;border:1px solid rgba(127,215,177,.5);border-radius:99px;padding:4px 12px}
   .person .ph.photo{background:var(--soft)}
   .ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -235,7 +232,7 @@
     .history{padding-bottom:120px}
     .tabs{margin-top:44px;gap:8px}
     .arrows{display:none}
-    .tablist{grid-template-columns:repeat(4,auto);gap:22px;overflow-x:auto}
+    .tablist{grid-template-columns:repeat(3,auto);gap:22px;overflow-x:auto}
     .tab{font-size:17px;white-space:nowrap}
     .panels{margin-top:36px}
     .panel{grid-template-columns:1fr;gap:28px}
@@ -247,10 +244,9 @@
     .big{margin-top:24px}
     .cards{margin-top:56px;grid-template-columns:1fr;padding:0 22px;gap:16px}
     .cards .col{display:contents}
-    .card.soon{order:2}
+    .card.c-saebom{order:2}
     .cards .col:nth-child(n){margin-top:0}
     .card{aspect-ratio:4/5}
-    .card.soon{aspect-ratio:16/10}
     .wide{height:56vh}
     .values{padding:110px 0 90px}
     .values .rows{margin-top:40px}
@@ -334,7 +330,6 @@
           <button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true">2026</button>
           <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">2025</button>
           <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">2024</button>
-          <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">앞으로</button>
         </div>
         <div class="arrows">
           <button id="prev" aria-label="이전 연도"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
@@ -345,10 +340,11 @@
       <!-- data-draft가 붙은 항목은 확정 전 초안입니다 -->
       <div class="panels">
         <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
-          <div class="q"><b>“서로 다른 하루를 하나로 묶으면?”</b><span>세 계열사가 온마루 그룹으로 함께 시작하다</span></div>
+          <div class="q"><b>“서로 다른 하루를 하나로 묶으면?”</b><span>세 계열사로 시작해, 배움과 돌봄까지 함께하다</span></div>
           <ul class="tl">
             <li><div class="y">2026. 12</div><h3>그룹 소개 사이트 공개</h3><p>온마루의 이야기를 한곳에 모았습니다.</p></li>
-            <li data-draft><div class="y">2026 하반기</div><h3>온마루 의료재단 설립</h3><p>소아 중점 병원과의 합류를 준비합니다.</p></li>
+            <li><div class="y">2026 하반기</div><h3>새봄대학교 · 새봄대학교병원 합류</h3><p>대학은 온마루가 세운 학교법인이, 소아 중점 대학병원은 온마루 의료재단이 대학과 함께 운영합니다.</p></li>
+            <li data-draft><div class="y">2026 하반기</div><h3>온마루 의료재단 설립</h3><p>새봄대학교병원을 대학과 함께 운영하려고 세웠습니다.</p></li>
             <li><div class="y">2026. 1</div><h3>온마루 그룹 출범</h3><p>온하루, MODE 매거진, 마루에어와 함께 시작했습니다. 대표는 백승연입니다.</p></li>
           </ul>
           <figure><img src="images/h-2026.webp" alt="밝은 라운지 테이블에 모여 이야기하는 온마루 구성원들" loading="lazy"></figure>
@@ -371,14 +367,6 @@
           <figure><img src="images/h-2024.webp" alt="도면을 펴 놓고 함께 준비하는 마루에어 직원들" loading="lazy"></figure>
         </div>
 
-        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-          <div class="q"><b>“배움과 돌봄까지”</b><span>새봄대학교와 새봄대학교병원이 함께하다</span></div>
-          <ul class="tl">
-            <li><div class="y">예정</div><h3>새봄대학교 합류</h3><p>온마루가 세운 학교법인이 운영합니다.</p></li>
-            <li><div class="y">예정</div><h3>새봄대학교병원 합류</h3><p>소아 중점 대학병원의 모습을 그대로 두고, 온마루 의료재단이 대학과 함께 운영합니다.</p></li>
-          </ul>
-          <figure><img src="images/h-next.webp" alt="해가 떠오르는 이른 아침의 가로수길" loading="lazy"></figure>
-        </div>
       </div>
     </div>
   </section>
@@ -401,9 +389,9 @@
           <div class="mark"><b>onharu</b><small>온하루 · 교육</small></div>
           <p>유치원과 초등학생을 위한 교육 플랫폼. 센터에서 만나고, 학부모는 웹에서 확인합니다.</p>
         </article>
-        <article class="card soon rv">
-          <div class="mark"><b>Saebom Univ.</b><small>새봄대학교</small></div>
-          <p>온마루가 세운 학교법인이 운영합니다.</p>
+        <article class="card c-saebom rv">
+          <div class="mark"><b>Saebom Univ.</b><small>새봄대학교 · 교육</small></div>
+          <p>배움이 다시 시작되는 봄. 온마루가 세운 학교법인이 운영하는 대학교입니다.</p>
         </article>
       </div>
       <div class="col">
@@ -419,9 +407,9 @@
           <div class="mark"><b>MARU AIR</b><small>마루에어 · 항공</small></div>
           <p>‘마루’는 꼭대기, 으뜸을 뜻하는 우리말. A321neo와 보잉 787-9로 하늘길을 엽니다.</p>
         </article>
-        <article class="card soon rv">
-          <div class="mark"><b>Saebom Hospital</b><small>새봄대학교병원</small></div>
-          <p>소아 중점 대학병원. MODE 매거진의 서이안이 이곳에서 실습합니다.</p>
+        <article class="card c-saebom rv" style="--d:.2s">
+          <div class="mark"><b>Saebom Hospital</b><small>새봄대학교병원 · 보건</small></div>
+          <p>소아 중점 대학병원. 온마루 의료재단이 대학과 함께 운영하고, MODE 매거진의 서이안이 이곳에서 실습합니다.</p>
         </article>
       </div>
     </div>
@@ -495,7 +483,7 @@
       </div>
 
       <div class="g-group rv"><span>계열사</span><span>온마루 의료재단 · 온마루 학교법인</span></div>
-      <div class="g-grid g2">
+      <div class="g-grid g3">
         <article class="g-item rv">
           <h3>새봄대학교병원</h3>
           <p class="g-slogan">아이에게 무섭지 않은 병원</p>
