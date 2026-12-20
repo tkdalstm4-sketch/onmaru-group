@@ -168,8 +168,8 @@
   .g2{grid-template-columns:repeat(2,1fr)}
   .g-item{padding:32px 0 44px;border-top:1px solid var(--line);display:flex;flex-direction:column}
   .g-item .g-desc{margin-top:22px}
-  .g-mark{margin-top:auto;padding-top:48px;font-size:26px;font-weight:800;letter-spacing:-.04em}
-  .g-soon{color:#b7bbc0}
+  .g-mark{margin-top:auto;padding-top:48px;min-height:104px;display:flex;align-items:flex-end}
+  .g-mark img{width:auto;max-width:100%}
 
   /* 8. Leaders */
   .leaders{padding:180px 0 160px}
@@ -249,7 +249,7 @@
     .g-slogan{font-size:20px}
     .g3,.g2{grid-template-columns:1fr}
     .g-item{padding:26px 0 32px}
-    .g-mark{padding-top:28px;font-size:22px}
+    .g-mark{padding-top:28px;min-height:0}
     .leaders{padding:110px 0 100px}
     .lgrid{grid-template-columns:1fr;margin-top:40px}
     .people{grid-template-columns:1fr 1fr;gap:36px 14px}
@@ -272,7 +272,7 @@
       <a href="#group">그룹사</a>
       <a href="#values">핵심 가치</a>
       <a href="#structure">그룹 안내</a>
-      <a href="#leaders">리더</a>
+      <a href="#leaders">이끄는 사람들</a>
     </nav>
   </div>
 </header>
@@ -464,19 +464,19 @@
           <h3>온하루</h3>
           <p class="g-slogan">아이의 하루를, 함께 봅니다</p>
           <p class="g-desc">유치원과 초등학생을 위한 교육 플랫폼입니다. 아이는 센터에서 배우고, 학부모는 웹 페이지에서 그날의 하루를 확인합니다.</p>
-          <div class="g-mark" style="color:var(--onharu)">onharu</div>
+          <div class="g-mark"><img src="images/logos/onharu.png" alt="온하루 로고" style="height:34px"></div>
         </article>
         <article class="g-item rv" style="--d:.08s">
           <h3>MODE 매거진</h3>
           <p class="g-slogan">매달 한 권, 하루를 입는 이야기</p>
           <p class="g-desc">모바일에서 읽는 패션 매거진입니다. 2025년 10월 창간해 월호 25권과 스페셜 12권을 펴냈습니다.</p>
-          <div class="g-mark" style="color:var(--mode)">MODE</div>
+          <div class="g-mark"><img src="images/logos/mode.png" alt="MODE 매거진 로고" style="height:28px"></div>
         </article>
         <article class="g-item rv" style="--d:.16s">
           <h3>마루에어</h3>
           <p class="g-slogan">이웃나라로 마실 가는 길</p>
           <p class="g-desc">‘마루’는 꼭대기, 으뜸을 뜻하는 우리말입니다. A321neo와 보잉 787-9로 가까운 나라를 잇고, 첫 화면 가격을 결제 가격과 똑같이 맞춥니다.</p>
-          <div class="g-mark" style="color:var(--maru)">MARU AIR</div>
+          <div class="g-mark"><img src="images/logos/maru-air.svg" alt="마루에어 로고" style="height:30px"></div>
         </article>
       </div>
 
@@ -486,13 +486,13 @@
           <h3>새봄대학교병원</h3>
           <p class="g-slogan">아이에게 무섭지 않은 병원</p>
           <p class="g-desc">소아 중점 대학병원입니다. 대학병원의 모습은 그대로 두고, 온마루 의료재단이 대학과 함께 운영합니다.</p>
-          <div class="g-mark g-soon">Saebom Hospital</div>
+          <div class="g-mark"><img src="images/logos/saebom-hospital.png" alt="새봄대학교병원 로고" style="height:56px"></div>
         </article>
         <article class="g-item rv" style="--d:.08s">
           <h3>새봄대학교</h3>
           <p class="g-slogan">배움이 다시 시작되는 봄</p>
           <p class="g-desc">온마루가 세운 학교법인이 운영하는 대학교입니다. 새봄대학교병원과 함께 그룹에 합류합니다.</p>
-          <div class="g-mark g-soon">Saebom Univ.</div>
+          <div class="g-mark"><img src="images/logos/saebom-univ.png" alt="새봄대학교 로고" style="height:56px"></div>
         </article>
       </div>
     </div>
