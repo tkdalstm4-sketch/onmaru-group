@@ -68,6 +68,9 @@
     background:radial-gradient(closest-side,rgba(19,122,84,.24),rgba(19,122,84,.10) 55%,rgba(19,122,84,0));
     filter:blur(30px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
   @keyframes drift{from{transform:translateX(-56%) scale(1)}to{transform:translateX(-44%) scale(1.08)}}
+  .hero-bg{position:absolute;inset:0;pointer-events:none}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.55}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.74) 48%,rgba(255,255,255,.5) 100%),linear-gradient(180deg,rgba(255,255,255,0) 60%,#fff 100%)}
   .hero .wrap{position:relative;width:100%;padding-top:64px}
   .hero h1{font-size:clamp(40px,6.4vw,92px);line-height:1.08;font-weight:700;letter-spacing:-.045em}
   .hero p{margin-top:20px;font-size:clamp(18px,2vw,26px);font-weight:600;letter-spacing:-.03em;color:#33373c}
@@ -293,6 +296,7 @@
 
   <!-- 1. 첫 화면: 영어 크게, 한글 아래 -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><img src="images/hero.webp" alt="" fetchpriority="high"></div>
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap">
       <h1 class="bl">Every Moment,<br>Feel Good</h1>
