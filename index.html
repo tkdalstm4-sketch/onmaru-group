@@ -190,7 +190,10 @@
   .p-mode .ph{background:linear-gradient(160deg,#c09a87,#7d5644)}
   .p-onharu .ph{background:linear-gradient(160deg,#5b84e0,#2448a3)}
   .p-soon .ph{background:linear-gradient(160deg,#3a3e43,#141618)}
-  .ph em{position:absolute;left:20px;top:20px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:0;color:#7fd7b1;border:1px solid rgba(127,215,177,.5);border-radius:99px;padding:4px 12px}
+  .ph em{position:absolute;left:20px;top:20px;z-index:1;font-style:normal;font-size:13px;font-weight:700;letter-spacing:0;color:#7fd7b1;border:1px solid rgba(127,215,177,.5);border-radius:99px;padding:4px 12px}
+  .person .ph.photo{background:var(--soft)}
+  .ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph.photo em{background:rgba(20,22,24,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .person h3{margin-top:20px;font-size:20px;font-weight:700;letter-spacing:-.02em}
   .person h3 span{color:#9aa0a6;font-weight:500;margin:0 6px}
   .person .role{margin-top:2px;font-size:14px;font-weight:600;color:#8b9096}
@@ -515,37 +518,37 @@
         <div><span class="label rv">Leaders</span></div>
         <div class="people">
           <article class="person p-group rv">
-            <div class="ph" aria-hidden="true">백</div>
+            <div class="ph photo"><img src="images/leaders/L-01.webp" alt="백승연 온마루 그룹 대표" loading="lazy"></div>
             <h3>백승연<span>|</span>CEO</h3>
             <p class="role">온마루 그룹 대표</p>
             <p class="say">서로 다른 하루를 맡아도, 지키는 마음은 하나여야 합니다.</p>
           </article>
           <article class="person p-maru rv" style="--d:.08s">
-            <div class="ph" aria-hidden="true">서</div>
+            <div class="ph photo"><img src="images/leaders/L-02.webp" alt="서진호 마루에어 대표" loading="lazy"></div>
             <h3>서진호<span>|</span>CEO</h3>
             <p class="role">마루에어 대표</p>
             <p class="say">좋은 숫자만 말하면, 그다음부터는 아무도 질문하지 않습니다.</p>
           </article>
           <article class="person p-mode rv" style="--d:.16s">
-            <div class="ph" aria-hidden="true">김</div>
+            <div class="ph photo"><img src="images/leaders/L-03.webp" alt="김로운 MODE 매거진 대표 겸 편집장" loading="lazy"></div>
             <h3>김로운<span>|</span>CEO</h3>
             <p class="role">MODE 매거진 대표 · 편집장</p>
             <p class="say">옷 이야기를 하지만, 결국은 하루 이야기를 씁니다.</p>
           </article>
           <article class="person p-onharu rv">
-            <div class="ph" aria-hidden="true">한</div>
+            <div class="ph photo"><img src="images/leaders/L-04.webp" alt="한다정 온하루 대표" loading="lazy"></div>
             <h3>한다정<span>|</span>CEO</h3>
             <p class="role">온하루 대표</p>
             <p class="say">아이의 하루가 궁금한 부모에게, 숨김없이 보여 드립니다.</p>
           </article>
           <article class="person p-soon rv" style="--d:.08s">
-            <div class="ph" aria-hidden="true"><em>합류 예정</em>장</div>
+            <div class="ph photo"><em>합류 예정</em><img src="images/leaders/L-05.webp" alt="장은서 새봄대학교 이사장" loading="lazy"></div>
             <h3>장은서<span>|</span>Chair</h3>
             <p class="role">새봄대학교 이사장</p>
             <p class="say">배움이 한 사람의 하루를 바꾸는 곳을 만들겠습니다.</p>
           </article>
           <article class="person p-soon rv" style="--d:.16s">
-            <div class="ph" aria-hidden="true"><em>합류 예정</em>이</div>
+            <div class="ph photo"><em>합류 예정</em><img src="images/leaders/L-06.webp" alt="이서하 새봄대학교병원 원장" loading="lazy"></div>
             <h3>이서하<span>|</span>Director</h3>
             <p class="role">새봄대학교병원 원장</p>
             <p class="say">아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다.</p>
