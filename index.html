@@ -8,8 +8,15 @@
 <meta property="og:title" content="온마루 그룹">
 <meta property="og:description" content="Every Moment, Feel Good — 하루의 모든 순간을, 기분 좋게">
 <meta property="og:type" content="website">
-<meta property="og:image" content="images/wide.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23137A54'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://onmaru-group.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://onmaru-group.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
@@ -50,8 +57,8 @@
   header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s,box-shadow .3s}
   header.solid{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
   .nav{height:64px;display:flex;align-items:center;justify-content:space-between}
-  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.03em}
-  .logo i{width:20px;height:20px;border-radius:50%;background:var(--green)}
+  .logo{display:flex;align-items:center}
+  .logo img{height:24px;width:auto}
   .menu{display:flex;gap:30px;font-size:15px;font-weight:500;color:#4e5359}
   .menu a:hover{color:var(--ink)}
 
@@ -157,7 +164,8 @@
   .guide{padding:180px 0 140px}
   .g-hold{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:44px 0 56px;border-top:2px solid var(--ink)}
   .g-hold h3,.g-item h3{font-size:30px;font-weight:700;letter-spacing:-.035em}
-  .g-hold h3{color:var(--green)}
+  .g-hold h3 img{height:30px;width:auto}
+  .g-mark .ph-logo{height:44px;min-width:150px;padding:0 16px;display:flex;align-items:center;justify-content:center;border:1.5px dashed #c9ccd0;border-radius:10px;font-size:13px;font-weight:600;color:#9aa0a6}
   .g-slogan{margin-top:10px;font-size:26px;font-weight:400;letter-spacing:-.03em;line-height:1.4;color:#333}
   .g-desc{font-size:16px;line-height:1.8;color:#6b7076}
   .g-hold .g-desc{padding-top:6px}
@@ -196,7 +204,8 @@
 
   footer{background:var(--ink);color:#8b9096;padding:64px 0 72px;font-size:14px}
   .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
-  footer b{display:block;color:#fff;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+  footer b{display:block;margin-bottom:14px}
+  footer b img{height:22px;width:auto}
   footer h4{color:#d6d9dc;font-size:14px;font-weight:700;margin-bottom:12px}
   footer li{list-style:none;margin-top:6px}
   footer .copy{margin-top:48px;padding-top:24px;border-top:1px solid #2c3033}
@@ -265,7 +274,7 @@
 
 <header id="hd">
   <div class="wrap nav">
-    <a class="logo" href="#top"><i></i>onmaru</a>
+    <a class="logo" href="#top" aria-label="온마루 그룹 처음으로"><img src="images/brand/onmaru-group_horizontal_en_color.svg" alt="onmaru group" width="161" height="24"></a>
     <nav class="menu">
       <a href="#vision">비전</a>
       <a href="#history">연혁</a>
@@ -300,9 +309,9 @@
         </div>
       </div>
       <div class="trio">
-        <figure class="rv" data-speed="0.05"><img src="images/v-onharu.webp" alt="교실에서 하이파이브하는 두 아이" loading="lazy"></figure>
-        <figure class="rv" style="--d:.12s" data-speed="-0.04"><img src="images/v-mode.webp" alt="야외에서 웃고 있는 MODE 매거진의 두 모델" loading="lazy"></figure>
-        <figure class="rv" style="--d:.24s" data-speed="0.08"><img src="images/v-maru.webp" alt="기내 창가에서 웃고 있는 승객" loading="lazy"></figure>
+        <figure class="rv" data-speed="0.05"><img src="images/v-morning.webp" alt="아침 햇살 속에 어른 손을 잡고 걸어가는 아이" loading="lazy"></figure>
+        <figure class="rv" style="--d:.12s" data-speed="-0.04"><img src="images/v-day.webp" alt="창가 자리에서 휴대폰을 보며 웃는 사람" loading="lazy"></figure>
+        <figure class="rv" style="--d:.24s" data-speed="0.08"><img src="images/v-evening.webp" alt="해 질 녘 기차 창밖을 바라보는 여행자" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -335,7 +344,7 @@
             <li data-draft><div class="y">2026 하반기</div><h3>온마루 의료재단 설립</h3><p>소아 중점 병원과의 합류를 준비합니다.</p></li>
             <li><div class="y">2026. 1</div><h3>온마루 그룹 출범</h3><p>온하루, MODE 매거진, 마루에어와 함께 시작했습니다. 대표는 백승연입니다.</p></li>
           </ul>
-          <figure><img src="images/h-2026.webp" alt="함께 웃고 있는 온하루 구성원들" loading="lazy"></figure>
+          <figure><img src="images/h-2026.webp" alt="밝은 라운지 테이블에 모여 이야기하는 온마루 구성원들" loading="lazy"></figure>
         </div>
 
         <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
@@ -361,7 +370,7 @@
             <li><div class="y">예정</div><h3>새봄대학교 합류</h3><p>온마루가 세운 학교법인이 운영합니다.</p></li>
             <li><div class="y">예정</div><h3>새봄대학교병원 합류</h3><p>소아 중점 대학병원의 모습을 그대로 두고, 온마루 의료재단이 대학과 함께 운영합니다.</p></li>
           </ul>
-          <figure><img src="images/h-next.webp" alt="해 질 녘 이륙하는 항공기" loading="lazy"></figure>
+          <figure><img src="images/h-next.webp" alt="해가 떠오르는 이른 아침의 가로수길" loading="lazy"></figure>
         </div>
       </div>
     </div>
@@ -452,7 +461,7 @@
 
       <div class="g-hold rv">
         <div>
-          <h3>온마루</h3>
+          <h3><img src="images/brand/onmaru-group_wordmark_ko_color.svg" alt="온마루 그룹" width="153" height="30"></h3>
           <p class="g-slogan">하루의 모든 순간을, 기분 좋게</p>
         </div>
         <p class="g-desc">온마루는 그룹의 지주회사입니다. 지주회사 아래에 온하루, MODE 매거진, 마루에어가 있고, 병원과 학교는 각각 온마루 의료재단과 온마루 학교법인이 맡습니다. 2026년 1월 출범했고, 대표는 백승연입니다.</p>
@@ -486,11 +495,13 @@
           <h3>새봄대학교병원</h3>
           <p class="g-slogan">아이에게 무섭지 않은 병원</p>
           <p class="g-desc">소아 중점 대학병원입니다. 대학병원의 모습은 그대로 두고, 온마루 의료재단이 대학과 함께 운영합니다.</p>
+          <div class="g-mark"><span class="ph-logo">로고 준비 중</span></div>
         </article>
         <article class="g-item rv" style="--d:.08s">
           <h3>새봄대학교</h3>
           <p class="g-slogan">배움이 다시 시작되는 봄</p>
           <p class="g-desc">온마루가 세운 학교법인이 운영하는 대학교입니다. 새봄대학교병원과 함께 그룹에 합류합니다.</p>
+          <div class="g-mark"><span class="ph-logo">로고 준비 중</span></div>
         </article>
       </div>
     </div>
@@ -555,7 +566,7 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>온마루 그룹</b>하루의 모든 순간을, 기분 좋게</div>
+      <div><b><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" width="96" height="22"></b>하루의 모든 순간을, 기분 좋게</div>
       <div>
         <h4>계열사</h4>
         <ul><li>온하루</li><li>MODE 매거진</li><li>마루에어</li></ul>
