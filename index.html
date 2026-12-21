@@ -143,6 +143,15 @@
   .card:hover .mark .logo{transform:none}
   .card .mark small{display:block;margin-top:14px;font-size:15px;font-weight:600;opacity:.85}
   .card p{position:absolute;left:28px;right:28px;bottom:34px;text-align:center;font-size:15px;line-height:1.6;color:rgba(255,255,255,.92)}
+  .card .mark{top:27%}
+  .card p{bottom:86px}
+  .card .go{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 20px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    color:#fff;font-size:14px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+  .card .go svg{width:14px;height:14px}
+  .card .go:hover,.card .go:focus-visible{background:#fff;color:var(--ink)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .card .go:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .c-onharu{--c:var(--onharu)} .c-mode{--c:var(--mode)} .c-maru{--c:var(--maru)}
   .c-saebom{--c:#2B7470}
   .card.c-saebom::after{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.30) 32%,rgba(0,0,0,.34) 56%,color-mix(in srgb,var(--c) 78%,#000) 100%);opacity:1}
@@ -389,11 +398,13 @@
           <img src="images/g-onharu.webp" alt="" loading="lazy">
           <div class="mark"><img class="logo" src="images/logos/onharu-white.png" alt="온하루" width="1001" height="232"><small>온하루 · 교육</small></div>
           <p>유치원과 초등학생을 위한 교육 플랫폼. 센터에서 만나고, 학부모는 웹에서 확인합니다.</p>
+          <a class="go" href="https://onharu-b1k.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(온하루, 새 탭)</span></a>
         </article>
         <article class="card c-saebom rv">
           <img src="images/g-saebom-univ.webp" alt="" loading="lazy">
           <div class="mark"><img class="logo" src="images/logos/saebom-univ-white.svg" alt="새봄대학교" width="384" height="100"><small>새봄대학교 · 교육</small></div>
           <p>배움이 다시 시작되는 봄. 온마루가 세운 학교법인이 운영하는 대학교입니다.</p>
+          <a class="go" href="https://saebom-university.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(새봄대학교, 새 탭)</span></a>
         </article>
       </div>
       <div class="col">
@@ -401,6 +412,7 @@
           <img src="images/g-mode.webp" alt="" loading="lazy">
           <div class="mark"><img class="logo" src="images/logos/mode-white.png" alt="MODE 매거진" width="1058" height="240"><small>MODE 매거진 · 소셜</small></div>
           <p>모바일에서 읽는 패션 매거진. 월호 25권, 스페셜 12권을 펴냈습니다.</p>
+          <a class="go" href="https://mode-magazine.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(MODE 매거진, 새 탭)</span></a>
         </article>
       </div>
       <div class="col">
@@ -408,11 +420,13 @@
           <img src="images/g-maru.webp" alt="" loading="lazy">
           <div class="mark"><img class="logo" src="images/logos/maru-air-white.svg" alt="마루에어" width="616" height="100"><small>마루에어 · 항공</small></div>
           <p>‘마루’는 꼭대기, 으뜸을 뜻하는 우리말. A321neo와 보잉 787-9로 하늘길을 엽니다.</p>
+          <a class="go" href="https://maru-air.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(마루에어, 새 탭)</span></a>
         </article>
         <article class="card c-saebom rv" style="--d:.2s">
           <img src="images/g-saebom-hospital.webp" alt="" loading="lazy">
           <div class="mark"><img class="logo" src="images/logos/saebom-hospital-white.svg" alt="새봄대학교병원" width="471" height="100"><small>새봄대학교병원 · 보건</small></div>
           <p>소아 중점 대학병원. 온마루 의료재단이 대학과 함께 운영하고, MODE 매거진의 서이안이 이곳에서 실습합니다.</p>
+          <a class="go" href="https://saebom-hospital.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(새봄대학교병원, 새 탭)</span></a>
         </article>
       </div>
     </div>
