@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온마루 그룹 | Every Moment, Feel Good</title>
-<meta name="description" content="하루의 모든 순간을, 기분 좋게. 교육·소셜·항공·보건을 잇는 온마루 그룹입니다.">
+<meta name="description" content="하루의 모든 순간을, 기분 좋게. 교육·소셜·항공·보건·헬스를 잇는 온마루 그룹입니다.">
 <meta property="og:title" content="온마루 그룹">
 <meta property="og:description" content="Every Moment, Feel Good — 하루의 모든 순간을, 기분 좋게">
 <meta property="og:type" content="website">
@@ -29,6 +29,7 @@
     --onharu:#3461C9;
     --mode:#A47864;
     --maru:#0B285A;
+    --marupt:#9E1B32;
     --max:1216px;
     --r:44px;
   }
@@ -156,9 +157,9 @@
   .c-saebom{--c:#2B7470}
   .card.c-saebom::after{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.30) 32%,rgba(0,0,0,.34) 56%,color-mix(in srgb,var(--c) 78%,#000) 100%);opacity:1}
   .card.c-saebom{background:linear-gradient(165deg,#6FBDB6 0%,#2B7470 58%,#1D5552 100%)}
-  /* 마루PT: 대표색·로고·사진 정해지기 전 임시 카드 (색은 무채색 임시) */
-  .c-marupt{--c:#3a3f44}
-  .card.c-marupt{background:linear-gradient(165deg,#6b7177 0%,#3a3f44 58%,#24282b 100%)}
+  /* 마루PT: 다크 버건디 #9E1B32 + 검정·흰색. 사진·로고 오면 바꾸기 */
+  .c-marupt{--c:var(--marupt)}
+  .card.c-marupt{background:linear-gradient(165deg,#9E1B32 0%,#5e1020 58%,#141012 100%)}
   .card.c-marupt::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.38) 100%);opacity:1}
   .card .mark .wm{display:block;font-size:clamp(30px,3vw,42px);line-height:1;font-weight:800;letter-spacing:-.04em}
   .card .go.soon{cursor:default;opacity:.7;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.08);border-style:dashed}
@@ -170,7 +171,7 @@
   .nc-ph{border-radius:var(--r);aspect-ratio:4/5;border:1.5px dashed #c9ccd0;background:var(--soft);display:grid;place-items:center;text-align:center;color:#9aa0a6;font-size:15px;font-weight:600;line-height:1.6}
   .nc-body{padding-top:8px}
   .nc-name{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;letter-spacing:-.035em}
-  .nc-name small{font-size:14px;font-weight:600;color:#6b7076;border:1px solid var(--line);border-radius:99px;padding:4px 12px;letter-spacing:0}
+  .nc-name small{font-size:14px;font-weight:600;color:var(--marupt);border:1px solid rgba(158,27,50,.35);border-radius:99px;padding:4px 12px;letter-spacing:0}
   .nc-body .g-desc{margin-top:22px}
   .nc-list{margin-top:44px;border-top:2px solid var(--ink)}
   .nc-list div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px}
@@ -446,10 +447,10 @@
           <p>모바일에서 읽는 패션 매거진. 월호 25권, 스페셜 12권을 펴냈습니다.</p>
           <a class="go" href="https://mode-magazine.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(MODE 매거진, 새 탭)</span></a>
         </article>
-        <!-- 마루PT: 사진·로고·대표색·사이트 주소 정해지면 바꾸기 -->
+        <!-- 마루PT: 사진·로고·사이트 주소 정해지면 바꾸기 -->
         <article class="card c-marupt rv" style="--d:.1s">
           <div class="mark"><span class="wm" role="img" aria-label="마루PT">마루PT</span><small>마루PT · 헬스</small></div>
-          <p>온마루 그룹의 헬스 계열사입니다. 자세한 소개는 곧 전해 드립니다.</p>
+          <p>아프지 않게, 꾸준하게. 새봄대학교병원 물리재활치료사 세 명이 세운 재활·PT 계열사입니다.</p>
           <span class="go soon" aria-disabled="true">사이트 준비 중</span>
         </article>
       </div>
@@ -470,7 +471,7 @@
     </div>
   </section>
 
-  <!-- 4-1. 마루PT 소개 (임시 틀: 내용은 마루PT 기획이 정해지면 채우기) -->
+  <!-- 4-1. 마루PT 소개 (사진·확정 소개 문구 오면 바꾸기) -->
   <section class="newco" id="marupt">
     <div class="wrap">
       <span class="label rv">New Affiliate</span>
@@ -479,12 +480,13 @@
         <div class="nc-ph rv">대표 사진 자리<br>준비 중</div>
         <div class="nc-body rv" style="--d:.1s">
           <h3 class="nc-name">마루PT<small>헬스</small></h3>
-          <p class="g-slogan tbd">한 줄 소개 준비 중</p>
-          <p class="g-desc">마루PT는 온마루 그룹의 헬스 계열사입니다. 어떤 하루를 함께할지는 곧 이 자리에서 자세히 전해 드립니다.</p>
+          <p class="g-slogan">아프지 않게, 꾸준하게</p>
+          <p class="g-desc">새봄대학교병원에서 일하던 물리재활치료사 세 명이 함께 세웠습니다. 그룹의 동문지원제도로 지원을 요청했고, 온마루가 시장성을 확인한 뒤 계열사로 두었습니다. 재활과 일반 PT를 반반씩 맡고, 장기권 없이 목적에 맞는 월 구독으로 운영합니다.</p>
           <dl class="nc-list">
-            <div><dt>업종</dt><dd>헬스</dd></div>
-            <div><dt>서비스</dt><dd class="tbd">준비 중</dd></div>
-            <div><dt>대표</dt><dd class="tbd">준비 중</dd></div>
+            <div><dt>업종</dt><dd>헬스 · 재활과 일반 PT</dd></div>
+            <div><dt>대표</dt><dd>한태오 · 정우진 · 최유나 (공동대표)</dd></div>
+            <div><dt>프로그램</dt><dd>재활 · 통증 · 입문 월 구독</dd></div>
+            <div><dt>1호점</dt><dd>한결동</dd></div>
             <div><dt>사이트</dt><dd class="tbd">준비 중</dd></div>
           </dl>
         </div>
@@ -557,11 +559,11 @@
           <p class="g-desc">‘마루’는 꼭대기, 으뜸을 뜻하는 우리말입니다. A321neo와 보잉 787-9로 가까운 나라를 잇고, 첫 화면 가격을 결제 가격과 똑같이 맞춥니다.</p>
           <div class="g-mark"><img src="images/logos/maru-air.svg" alt="마루에어 로고" style="height:30px"></div>
         </article>
-        <!-- 마루PT: 한 줄 소개·로고 정해지면 바꾸기 -->
+        <!-- 마루PT: 로고 정해지면 바꾸기 -->
         <article class="g-item rv" style="--d:.24s">
           <h3>마루PT</h3>
-          <p class="g-slogan tbd">한 줄 소개 준비 중</p>
-          <p class="g-desc">온마루 그룹의 헬스 계열사입니다. 자세한 소개는 곧 전해 드립니다.</p>
+          <p class="g-slogan">아프지 않게, 꾸준하게</p>
+          <p class="g-desc">새봄대학교병원 물리재활치료사 세 명이 공동대표로 세운 헬스 계열사입니다. 재활과 일반 PT를 함께하고, 1호점은 한결동에 있습니다.</p>
           <div class="g-mark"><span class="ph-logo">로고 준비 중</span></div>
         </article>
       </div>
