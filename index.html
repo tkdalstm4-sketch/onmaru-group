@@ -156,6 +156,27 @@
   .c-saebom{--c:#2B7470}
   .card.c-saebom::after{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.30) 32%,rgba(0,0,0,.34) 56%,color-mix(in srgb,var(--c) 78%,#000) 100%);opacity:1}
   .card.c-saebom{background:linear-gradient(165deg,#6FBDB6 0%,#2B7470 58%,#1D5552 100%)}
+  /* 마루PT: 대표색·로고·사진 정해지기 전 임시 카드 (색은 무채색 임시) */
+  .c-marupt{--c:#3a3f44}
+  .card.c-marupt{background:linear-gradient(165deg,#6b7177 0%,#3a3f44 58%,#24282b 100%)}
+  .card.c-marupt::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.38) 100%);opacity:1}
+  .card .mark .wm{display:block;font-size:clamp(30px,3vw,42px);line-height:1;font-weight:800;letter-spacing:-.04em}
+  .card .go.soon{cursor:default;opacity:.7;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.08);border-style:dashed}
+
+  /* 4-1. 마루PT 소개 (임시 틀) */
+  .newco{padding:40px 0 200px}
+  .newco .sec-h em{display:block;margin-top:14px;font-style:normal;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.03em;color:#4e5359}
+  .nc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:72px;align-items:start}
+  .nc-ph{border-radius:var(--r);aspect-ratio:4/5;border:1.5px dashed #c9ccd0;background:var(--soft);display:grid;place-items:center;text-align:center;color:#9aa0a6;font-size:15px;font-weight:600;line-height:1.6}
+  .nc-body{padding-top:8px}
+  .nc-name{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;letter-spacing:-.035em}
+  .nc-name small{font-size:14px;font-weight:600;color:#6b7076;border:1px solid var(--line);border-radius:99px;padding:4px 12px;letter-spacing:0}
+  .nc-body .g-desc{margin-top:22px}
+  .nc-list{margin-top:44px;border-top:2px solid var(--ink)}
+  .nc-list div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .nc-list dt{font-weight:700}
+  .nc-list dd{color:#6b7076}
+  .newco .tbd{color:#9aa0a6}
 
   /* 5. 와이드 사진 */
   .wide{position:relative;height:min(78vh,760px);overflow:hidden}
@@ -255,6 +276,13 @@
     .cards{margin-top:56px;grid-template-columns:1fr;padding:0 22px;gap:16px}
     .cards .col{display:contents}
     .card.c-saebom{order:2}
+    .card.c-marupt{order:3}
+    .newco{padding:0 0 120px}
+    .nc-grid{grid-template-columns:1fr;gap:32px;margin-top:40px}
+    .nc-ph{aspect-ratio:4/3}
+    .nc-name{font-size:24px}
+    .nc-list{margin-top:32px}
+    .nc-list div{grid-template-columns:90px 1fr;padding:16px 0;font-size:15px}
     .cards .col:nth-child(n){margin-top:0}
     .card{aspect-ratio:4/5}
     .wide{height:56vh}
@@ -291,6 +319,7 @@
       <a href="#vision">비전</a>
       <a href="#history">연혁</a>
       <a href="#group">그룹사</a>
+      <a href="#marupt">마루PT</a>
       <a href="#values">핵심 가치</a>
       <a href="#structure">그룹 안내</a>
       <a href="#leaders">이끄는 사람들</a>
@@ -414,6 +443,12 @@
           <p>모바일에서 읽는 패션 매거진. 월호 25권, 스페셜 12권을 펴냈습니다.</p>
           <a class="go" href="https://mode-magazine.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(MODE 매거진, 새 탭)</span></a>
         </article>
+        <!-- 마루PT: 사진·로고·대표색·사이트 주소 정해지면 바꾸기 -->
+        <article class="card c-marupt rv" style="--d:.1s">
+          <div class="mark"><span class="wm" role="img" aria-label="마루PT">마루PT</span><small>마루PT · 헬스</small></div>
+          <p>온마루 그룹의 헬스 계열사입니다. 자세한 소개는 곧 전해 드립니다.</p>
+          <span class="go soon" aria-disabled="true">사이트 준비 중</span>
+        </article>
       </div>
       <div class="col">
         <article class="card c-maru rv" style="--d:.2s">
@@ -428,6 +463,28 @@
           <p>소아 중점 대학병원. 온마루 의료재단이 대학과 함께 운영하고, MODE 매거진의 서이안이 이곳에서 실습합니다.</p>
           <a class="go" href="https://saebom-hospital.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(새봄대학교병원, 새 탭)</span></a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-1. 마루PT 소개 (임시 틀: 내용은 마루PT 기획이 정해지면 채우기) -->
+  <section class="newco" id="marupt">
+    <div class="wrap">
+      <span class="label rv">New Affiliate</span>
+      <h2 class="sec-h bl">Meet Maru PT<em>헬스 계열의 새 계열사, 마루PT</em></h2>
+      <div class="nc-grid">
+        <div class="nc-ph rv">대표 사진 자리<br>준비 중</div>
+        <div class="nc-body rv" style="--d:.1s">
+          <h3 class="nc-name">마루PT<small>헬스</small></h3>
+          <p class="g-slogan tbd">한 줄 소개 준비 중</p>
+          <p class="g-desc">마루PT는 온마루 그룹의 헬스 계열사입니다. 어떤 하루를 함께할지는 곧 이 자리에서 자세히 전해 드립니다.</p>
+          <dl class="nc-list">
+            <div><dt>업종</dt><dd>헬스</dd></div>
+            <div><dt>서비스</dt><dd class="tbd">준비 중</dd></div>
+            <div><dt>대표</dt><dd class="tbd">준비 중</dd></div>
+            <div><dt>사이트</dt><dd class="tbd">준비 중</dd></div>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
