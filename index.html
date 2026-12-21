@@ -18,6 +18,10 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 마루PT 부분만: 마루PT 사이트와 같은 카카오 큰글자/작은글자 산스 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-big-sans@5.2.1/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-small-sans@5.2.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-small-sans@5.2.1/700.css">
 <style>
   :root{
     --green:#137A54;
@@ -168,6 +172,15 @@
   .pt-logo{display:inline-flex;align-items:center;gap:8px;font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--marupt-black)}
   .pt-logo img{height:32px;width:auto}
   .pt-logo b{color:var(--marupt)}
+  /* 마루PT 부분 글꼴: 본문 카카오 작은글자 산스, 제목·이름 카카오 큰글자 산스 */
+  .pt-font{--pt-font:"Kakao Small Sans","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;--pt-font-h:"Kakao Big Sans","Kakao Small Sans","Pretendard Variable",Pretendard,sans-serif;font-family:var(--pt-font)}
+  .pt-font h2,.pt-font h3,.pt-font .wm,.pt-font .pt-logo,.pt-font .g-slogan,.pt-font .sec-h em{font-family:var(--pt-font-h)}
+  .pt-font .label{font-family:var(--pt-font)}
+  .nc-list .prices{display:grid;gap:4px}
+  .nc-list .prices b{color:var(--ink);font-weight:700}
+  .nc-list .prices small{font-size:14px;color:#8b9096}
+  .nc-mas{display:flex;align-items:center;gap:12px}
+  .mas-ph{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px dashed rgba(158,27,50,.55);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--marupt)}
   .nc-list a{color:var(--marupt);font-weight:600;text-decoration:underline;text-underline-offset:3px}
   .card .go.soon{cursor:default;opacity:.7;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.08);border-style:dashed}
 
@@ -455,7 +468,7 @@
           <a class="go" href="https://mode-magazine.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(MODE 매거진, 새 탭)</span></a>
         </article>
         <!-- 마루PT: 사진 정해지면 바꾸기 -->
-        <article class="card c-marupt rv" style="--d:.1s">
+        <article class="card c-marupt pt-font rv" style="--d:.1s">
           <div class="mark"><span class="wm" role="img" aria-label="마루PT"><img src="images/logos/maru-pt-symbol-white.svg" alt="" width="32" height="32">마루PT</span><small>마루PT · 헬스</small></div>
           <p>아프지 않게, 꾸준하게. 새봄대학교병원 물리치료사 세 명이 함께 만든 재활·일반 PT 스튜디오.</p>
           <a class="go" href="https://maru-pt.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(마루PT, 새 탭)</span></a>
@@ -479,7 +492,7 @@
   </section>
 
   <!-- 4-1. 마루PT 소개 (사진 오면 바꾸기) -->
-  <section class="newco" id="marupt">
+  <section class="newco pt-font" id="marupt">
     <div class="wrap">
       <span class="label rv">New Affiliate</span>
       <h2 class="sec-h bl">Meet Maru PT<em>헬스 계열의 새 계열사, 마루PT</em></h2>
@@ -492,8 +505,11 @@
           <dl class="nc-list">
             <div><dt>업종</dt><dd>헬스 · 재활·일반 PT 스튜디오</dd></div>
             <div><dt>대표</dt><dd>한태오 · 정우진 · 최유나 (공동대표)</dd></div>
-            <div><dt>프로그램</dt><dd>재활 · 통증 · 입문 월 구독</dd></div>
+            <div><dt>프로그램</dt><dd>재활 · 통증 · 입문 월 구독 (장기권 없음)</dd></div>
+            <div><dt>가격</dt><dd class="prices"><span><b>재활</b> 월 80만 원 (회당 10만 원)</span><span><b>통증</b> 월 72만 원 (회당 9만 원)</span><span><b>입문</b> 월 64만 원 (회당 8만 원)</span><small>세 플랜 모두 월 8회 · 50분 · 첫 상담 30분 무료</small></dd></div>
             <div><dt>1호점</dt><dd>한결동</dd></div>
+            <!-- 마스코트: 튜브가 만든 그림(maru-pt 저장소 images/photos/MA-01)이 생기면 .mas-ph 자리를 그 그림으로 바꾸기 -->
+            <div><dt>마스코트</dt><dd class="nc-mas"><span class="mas-ph" role="img" aria-label="마루PT 마스코트 (그림 준비 중)">자리</span><span>말풍선으로 안내하는 동그란 버건디 마스코트<span class="tbd"> · 그림 준비 중</span></span></dd></div>
             <div><dt>사이트</dt><dd><a href="https://maru-pt.pages.dev/" target="_blank" rel="noopener">maru-pt.pages.dev<span class="sr">(마루PT, 새 탭)</span></a></dd></div>
           </dl>
         </div>
@@ -566,7 +582,7 @@
           <p class="g-desc">‘마루’는 꼭대기, 으뜸을 뜻하는 우리말입니다. A321neo와 보잉 787-9로 가까운 나라를 잇고, 첫 화면 가격을 결제 가격과 똑같이 맞춥니다.</p>
           <div class="g-mark"><img src="images/logos/maru-air.svg" alt="마루에어 로고" style="height:30px"></div>
         </article>
-        <article class="g-item rv" style="--d:.24s">
+        <article class="g-item pt-font rv" style="--d:.24s">
           <h3>마루PT</h3>
           <p class="g-slogan">아프지 않게, 꾸준하게</p>
           <p class="g-desc">새봄대학교병원 재활치료실 물리치료사 세 명이 공동대표로 함께 만든 재활·일반 PT 스튜디오입니다. 1호점은 한결동에 있습니다.</p>
