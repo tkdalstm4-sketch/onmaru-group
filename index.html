@@ -793,7 +793,7 @@
   var $=function(id){return document.getElementById(id)};
   var band=$('lband');if(!band)return;
   var nm=$('lName'),card=$('lCard'),ph=$('lPhoto'),img=$('lImg'),row=$('lRow'),i=0,busy=false,auto=null;
-  row.innerHTML=LEADERS.concat(LEADERS).map(function(p){return '<div class="t"><img src="'+PH+p.img+'-cut.webp" alt="" loading="lazy"></div>'}).join('');
+  row.innerHTML=LEADERS.concat(LEADERS).map(function(p){return '<div class="t"><img src="'+PH+p.img+'-cut.webp?v=2" alt="" loading="lazy"></div>'}).join('');
   $('lTot').textContent=LEADERS.length;
   function chars(t){
     var o=[3,10,6,2,9,5,1,8,4,0,7],k=0;nm.setAttribute('aria-label',t);
