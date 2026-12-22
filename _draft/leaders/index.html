@@ -69,9 +69,9 @@ img{display:block;max-width:100%}
 .ctrl button:hover{background:var(--green);border-color:var(--green);color:#fff}
 .ctrl svg{width:18px;height:18px}
 .card{width:290px}
-.card .tag{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:99px;background:#fff;border:1px solid var(--line)}
-.card .tag img{height:20px;width:auto}
-.card .tag img.s{height:24px}
+.card .tag{display:inline-flex;align-items:center;height:30px}
+.card .tag img{height:24px;width:auto}
+.card .tag img.s{height:28px}
 .card .say{margin-top:20px;font-size:15px;font-weight:600;line-height:1.55;color:#4e5359}
 .card h3{margin-top:12px;font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.03em}
 .card h3 span{color:#9aa0a6;font-weight:500;margin:0 6px;font-size:.8em}
@@ -101,12 +101,12 @@ img{display:block;max-width:100%}
 .names .g{flex:none}
 .names .g p{font-size:13px;font-weight:600;color:var(--faint);margin-bottom:10px}
 .names .g div{display:flex;gap:8px}
-.names button{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 16px;border-radius:99px;border:1px solid var(--line);font-size:15px;font-weight:600;color:#4e5359;white-space:nowrap;background:#fff}
-.names button img{height:16px;width:auto}
-.names button img.s{height:19px}
-.names button[aria-current=true] img{filter:brightness(0) invert(1)}
-.names button:hover{border-color:var(--ink)}
-.names button[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}
+.names .g div{gap:28px}
+.names button{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 2px;border-bottom:2px solid transparent;font-size:15px;font-weight:600;color:#8b9096;white-space:nowrap;opacity:.55;transition:opacity .2s}
+.names button img{height:18px;width:auto}
+.names button img.s{height:21px}
+.names button:hover{opacity:1}
+.names button[aria-current=true]{opacity:1;color:var(--ink);border-bottom-color:var(--green)}
 .v1 .after{height:90px}
 
 /* 모바일 (틀 폭 기준) */
@@ -132,9 +132,10 @@ img{display:block;max-width:100%}
   .v2 .names{padding-top:20px;padding-bottom:60px}
   .v2 .band{height:680px}
   .names .grp{gap:20px}
-  .names button{height:44px;padding:0 14px 0 12px;font-size:14px;gap:8px}
-  .names button img{height:14px}.names button img.s{height:17px}
-  .card .tag{height:38px;padding:0 14px}.card .tag img{height:17px}.card .tag img.s{height:20px}
+  .names .g div{gap:20px}
+  .names button{height:44px;font-size:14px;gap:8px}
+  .names button img{height:15px}.names button img.s{height:18px}
+  .card .tag{height:24px}.card .tag img{height:19px}.card .tag img.s{height:22px}
 }
 @media (prefers-reduced-motion:reduce){.nm .ch,.card .an,.ph{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}.v1 .ph,.v2 .ph{transform:translateX(-50%)!important}}
 .note{max-width:1280px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:var(--sub)}
@@ -190,7 +191,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const frame=$('frame'),nm=$('nm'),card=$('card'),ph=$('ph'),img=$('img'),row=$('row');
 let i=0,busy=false,auto=null;
 const D={1:'<b>1안</b> 새봄대학교병원 의료진 슬라이드를 그대로 옮겼어요. 사진 가장자리가 하얀 바탕에 스며들고, 뒤에 새봄병원과 같은 Marcellus 글꼴의 온마루 그린 영문 이름이 흩어졌다 모입니다. 사람이 늘면 화살표와 오른쪽 “다음” 사진으로 넘겨요.',
-         2:'<b>2안</b> 같은 슬라이드에 지금 리더 카드처럼 둥근 사진 틀을 쓰고, 아래에 계열사 로고가 붙은 소속별 이름 목록을 달았어요. 20명이 되어도 이름을 눌러 바로 그 사람으로 갈 수 있고, 목록은 옆으로 밀려 줄이 늘지 않습니다.'};
+         2:'<b>2안</b> 같은 슬라이드에 지금 리더 카드처럼 둥근 사진 틀을 쓰고, 아래에 계열사 로고와 이름으로 된 소속별 목록을 달았어요. 20명이 되어도 이름을 눌러 바로 그 사람으로 갈 수 있고, 목록은 옆으로 밀려 줄이 늘지 않습니다.'};
 row.innerHTML=L.concat(L).map(p=>'<div class="t"><img src="'+P+p.img+'.webp" alt="" loading="lazy"></div>').join('');
 $('tot').textContent=L.length;
 const groups=[...new Set(L.map(p=>p.g))];
