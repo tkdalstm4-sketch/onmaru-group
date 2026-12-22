@@ -252,10 +252,10 @@
   .l-name .w{display:inline-block;white-space:nowrap}
   .l-name.on .ch{opacity:1;filter:none;transform:none}
   .l-name.out .ch{opacity:0;filter:blur(.04em);transform:none;transition:opacity .45s,filter .45s;transition-delay:0s}
-  .l-photo{position:absolute;left:50%;top:16%;height:84%;transform:translateX(-50%);z-index:2;opacity:0;transition:opacity .6s ease-in-out}
+  .l-photo{position:absolute;left:0;right:0;top:16%;height:84%;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s ease-in-out}
   .l-photo.wide{top:34%;height:66%}
   .l-photo.on{opacity:1;transition-delay:.4s}
-  .l-photo img{display:block;height:100%;width:auto;max-width:none}
+  .l-photo img{display:block;height:100%;width:auto;max-width:none;margin:0 auto}
   .l-info{position:absolute;left:max(calc((100% - var(--max))/2 + 32px),32px);bottom:56px;z-index:4;display:flex;flex-direction:column;gap:16px}
   .l-ctrl{display:flex;align-items:center;gap:10px;font-size:15px}
   .l-ctrl b{font-size:20px}
@@ -365,7 +365,7 @@
     .l-name .sp{display:none}
     .l-name .w{margin:0 .1em}
     .l-photo{top:150px;height:470px}
-    .l-photo.wide{top:190px;height:auto;width:100%;left:0;transform:none}
+    .l-photo.wide{top:190px;height:auto}
     .l-photo.wide img{width:100%;height:auto}
     .lband::after{height:330px;bottom:-60px}
     .l-info{left:20px;right:20px;bottom:22px;gap:12px}
