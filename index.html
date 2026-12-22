@@ -252,12 +252,10 @@
   .l-name .w{display:inline-block;white-space:nowrap}
   .l-name.on .ch{opacity:1;filter:none;transform:none}
   .l-name.out .ch{opacity:0;filter:blur(.04em);transform:none;transition:opacity .45s,filter .45s;transition-delay:0s}
-  .l-photo{position:absolute;left:50%;top:14%;height:86%;aspect-ratio:3/4;transform:translateX(-50%);z-index:2;opacity:0;transition:opacity .6s ease-in-out;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%);mask-composite:intersect}
-  .l-photo.wide{aspect-ratio:5/4;top:30%;height:66%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 84%,transparent)}
+  .l-photo{position:absolute;left:50%;top:16%;height:84%;transform:translateX(-50%);z-index:2;opacity:0;transition:opacity .6s ease-in-out}
+  .l-photo.wide{top:34%;height:66%}
   .l-photo.on{opacity:1;transition-delay:.4s}
-  .l-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .l-photo img{display:block;height:100%;width:auto;max-width:none}
   .l-info{position:absolute;left:max(calc((100% - var(--max))/2 + 32px),32px);bottom:56px;z-index:4;display:flex;flex-direction:column;gap:16px}
   .l-ctrl{display:flex;align-items:center;gap:10px;font-size:15px}
   .l-ctrl b{font-size:20px}
@@ -287,8 +285,8 @@
   .l-thumbs{position:absolute;right:max(calc((100% - var(--max))/2 + 32px),32px);bottom:40px;z-index:4;--tw:clamp(110px,10vw,160px);width:calc(var(--tw)*2 + 28px);overflow:hidden;pointer-events:none}
   .l-thumbs::before{content:"";position:absolute;left:0;top:0;width:18%;height:100%;z-index:1;background:linear-gradient(to left,rgba(255,255,255,0),#fff)}
   .l-thumbs .row{display:flex;gap:28px;transition:transform .8s cubic-bezier(.5,0,.2,1)}
-  .l-thumbs .t{flex:0 0 var(--tw);aspect-ratio:3/4;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-  .l-thumbs img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .l-thumbs .t{flex:0 0 var(--tw);aspect-ratio:180/280}
+  .l-thumbs img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 
   /* 9. 마무리 */
   .closing{padding:160px 0 200px;text-align:center;position:relative;overflow:hidden}
@@ -366,8 +364,9 @@
     .l-name{top:24px;left:0;right:0;transform:none;width:100%;white-space:normal;text-align:center;font-size:17vw;line-height:1.08;padding:0 8px}
     .l-name .sp{display:none}
     .l-name .w{margin:0 .1em}
-    .l-photo{top:150px;height:470px;left:50%;right:auto;transform:translateX(-50%)}
-    .l-photo.wide{top:110px;height:auto;width:100%;left:0;right:0;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 60%,transparent 86%);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 60%,transparent 86%)}
+    .l-photo{top:150px;height:470px}
+    .l-photo.wide{top:190px;height:auto;width:100%;left:0;transform:none}
+    .l-photo.wide img{width:100%;height:auto}
     .lband::after{height:330px;bottom:-60px}
     .l-info{left:20px;right:20px;bottom:22px;gap:12px}
     .l-card{width:auto;max-width:250px}
@@ -671,7 +670,7 @@
     </div>
     <div class="lband" id="lband">
       <p class="l-name" id="lName" role="img" aria-label="Baek Seungyeon"></p>
-      <div class="l-photo" id="lPhoto"><img id="lImg" src="images/leaders/L-01.webp" alt="백승연 온마루 그룹 대표"></div>
+      <div class="l-photo" id="lPhoto"><img id="lImg" src="images/leaders/L-01-cut.webp" alt="백승연 온마루 그룹 대표"></div>
       <div class="l-info">
         <div class="l-ctrl"><b id="lCur">1</b><span>· <i id="lTot" style="font-style:normal">7</i></span></div>
         <div class="l-card" id="lCard" aria-live="polite">
@@ -794,7 +793,7 @@
   var $=function(id){return document.getElementById(id)};
   var band=$('lband');if(!band)return;
   var nm=$('lName'),card=$('lCard'),ph=$('lPhoto'),img=$('lImg'),row=$('lRow'),i=0,busy=false,auto=null;
-  row.innerHTML=LEADERS.concat(LEADERS).map(function(p){return '<div class="t"><img src="'+PH+p.img+'.webp" alt="" loading="lazy"></div>'}).join('');
+  row.innerHTML=LEADERS.concat(LEADERS).map(function(p){return '<div class="t"><img src="'+PH+p.img+'-cut.webp" alt="" loading="lazy"></div>'}).join('');
   $('lTot').textContent=LEADERS.length;
   function chars(t){
     var o=[3,10,6,2,9,5,1,8,4,0,7],k=0;nm.setAttribute('aria-label',t);
@@ -809,7 +808,7 @@
     $('lRole').textContent=p.role;
     var go=$('lGo');go.hidden=!p.url;if(p.url)go.href=p.url;
     ph.classList.toggle('wide',!!p.wide);
-    img.src=PH+p.img+'.webp';img.alt=p.who+' '+p.role;
+    img.src=PH+p.img+'-cut.webp';img.alt=p.who+' '+p.role;
     $('lCur').textContent=i+1;
     var tw=row.firstChild?row.firstChild.getBoundingClientRect().width+28:0;
     row.style.transform='translateX('+(-((i+1)%LEADERS.length)*tw)+'px)';
