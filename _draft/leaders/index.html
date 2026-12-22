@@ -54,7 +54,7 @@ img{display:block;max-width:100%}
 
 /* 1안: 사진이 바탕에 스며듦 (병원 방식 그대로) */
 .v1 .ph{top:14%;height:86%;aspect-ratio:3/4;transform:translateX(-50%);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%);mask-composite:intersect}
 /* 2안: 그룹 카드처럼 둥근 사진 틀 */
 .v2 .ph{top:20%;height:72%;aspect-ratio:3/4;transform:translateX(-50%);border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,60,40,.35)}
 .v2 .band::after{height:200px}
@@ -109,7 +109,7 @@ img{display:block;max-width:100%}
   .wrap{padding:0 20px}
   .head{flex-direction:column;align-items:flex-start}
   .band{height:620px;margin-top:24px}
-  .nm{top:28px;left:0;right:0;transform:none;width:100%;white-space:normal;text-align:center;font-size:21cqi;line-height:1.05;padding:0 8px}
+  .nm{top:28px;left:0;right:0;transform:none;width:100%;white-space:normal;text-align:center;font-size:16cqi;line-height:1.05;padding:0 8px}
   .nm .sp{display:none}
   .nm .w{margin:0 .1em}
   .v1 .ph{top:150px;height:470px;left:auto;right:-30px;transform:none}
@@ -143,7 +143,7 @@ img{display:block;max-width:100%}
   <section class="leaders">
     <div class="wrap">
       <span class="label">Leaders</span>
-      <div class="head"><div><h2 class="sec-h">온마루를 이끄는 사람들</h2><p>계열사가 늘어도, 한 사람씩 천천히 소개합니다.</p></div></div>
+      <div class="head"><div><h2 class="sec-h">온마루를 이끄는 사람들</h2></div></div>
     </div>
     <div class="band" id="band">
       <p class="nm" id="nm" role="img"></p>
