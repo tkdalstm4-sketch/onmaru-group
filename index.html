@@ -248,14 +248,14 @@
   .lband{position:relative;height:clamp(640px,82vh,860px);margin-top:40px;overflow:hidden}
   .lband::after{content:"";position:absolute;left:0;bottom:-90px;width:100%;height:270px;z-index:3;pointer-events:none;background:linear-gradient(rgba(255,255,255,0) 10%,rgba(255,255,255,.6) 24%,rgba(255,255,255,.88) 40%,#fff 55%)}
   .l-name{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:1;white-space:nowrap;font-family:"Marcellus","Times New Roman",serif;font-size:clamp(96px,10vw,168px);font-weight:400;letter-spacing:-.02em;line-height:1.5;padding:0 10px;pointer-events:none}
-  .l-name .ch{display:inline-block;margin:-.25em -.1em;padding:.25em .1em;background:linear-gradient(179deg,#8fe0bd 4%,var(--green) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;filter:blur(.05em);transform:translate3d(.25em,1em,0) skew(15deg,30deg) scale(2);transform-origin:0 100%;transition:opacity 1.5s cubic-bezier(.3,.19,.3,1),filter 1.5s cubic-bezier(.3,.19,.3,1),transform 1.5s cubic-bezier(.3,.19,.3,1);transition-delay:calc(var(--r,0)*75ms)}
+  .l-name .ch{display:inline-block;margin:-.25em -.1em;padding:.25em .1em;background:linear-gradient(179deg,#8fe0bd 4%,var(--green) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;filter:blur(.015em);transform:translate3d(.25em,1em,0) skew(15deg,30deg) scale(2);transform-origin:0 100%;transition:opacity 1.5s cubic-bezier(.3,.19,.3,1),filter 1.5s cubic-bezier(.3,.19,.3,1),transform 1.5s cubic-bezier(.3,.19,.3,1);transition-delay:calc(var(--r,0)*75ms)}
   .l-name .w{display:inline-block;white-space:nowrap}
   .l-name.on .ch{opacity:1;filter:none;transform:none}
-  .l-name.out .ch{opacity:0;filter:blur(.16em);transform:none;transition:opacity .45s,filter .45s;transition-delay:0s}
+  .l-name.out .ch{opacity:0;filter:blur(.04em);transform:none;transition:opacity .45s,filter .45s;transition-delay:0s}
   .l-photo{position:absolute;left:50%;top:14%;height:86%;aspect-ratio:3/4;transform:translateX(-50%);z-index:2;opacity:0;transition:opacity .6s ease-in-out;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%);mask-composite:intersect}
-  .l-photo.wide{aspect-ratio:5/4;top:30%;height:66%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 12%,#000 78%,transparent)}
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%);mask-composite:intersect}
+  .l-photo.wide{aspect-ratio:5/4;top:30%;height:66%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 84%,transparent)}
   .l-photo.on{opacity:1;transition-delay:.4s}
   .l-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
   .l-info{position:absolute;left:max(calc((100% - var(--max))/2 + 32px),32px);bottom:56px;z-index:4;display:flex;flex-direction:column;gap:16px}
@@ -367,7 +367,7 @@
     .l-name .sp{display:none}
     .l-name .w{margin:0 .1em}
     .l-photo{top:150px;height:470px;left:50%;right:auto;transform:translateX(-50%)}
-    .l-photo.wide{top:110px;height:auto;width:100%;left:0;right:0;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(transparent,#000 10%,#000 52%,transparent 82%);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(transparent,#000 10%,#000 52%,transparent 82%)}
+    .l-photo.wide{top:110px;height:auto;width:100%;left:0;right:0;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 60%,transparent 86%);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 60%,transparent 86%)}
     .lband::after{height:330px;bottom:-60px}
     .l-info{left:20px;right:20px;bottom:22px;gap:12px}
     .l-card{width:auto;max-width:250px}
@@ -673,7 +673,7 @@
       <p class="l-name" id="lName" role="img" aria-label="Baek Seungyeon"></p>
       <div class="l-photo" id="lPhoto"><img id="lImg" src="images/leaders/L-01.webp" alt="백승연 온마루 그룹 대표"></div>
       <div class="l-info">
-        <div class="l-ctrl"><b id="lCur">1</b><span>· <i id="lTot" style="font-style:normal">7</i></span><button id="lPrev" type="button" aria-label="이전 사람"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button id="lNext" type="button" aria-label="다음 사람"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="l-ctrl"><b id="lCur">1</b><span>· <i id="lTot" style="font-style:normal">7</i></span></div>
         <div class="l-card" id="lCard" aria-live="polite">
           <div class="an tag" style="--d:.2s" id="lTag"></div>
           <p class="say an" style="--d:.4s" id="lSay">서로 다른 하루를 맡아도, 지키는 마음은 하나여야 합니다.</p>
@@ -821,8 +821,6 @@
     setTimeout(function(){nm.classList.remove('out');card.classList.remove('out');fill(LEADERS[i]);enter();busy=false},reduce?0:500);
   }
   function restart(){clearInterval(auto);if(!reduce)auto=setInterval(function(){if(!document.hidden)show(i+1)},6000)}
-  $('lPrev').onclick=function(){show(i-1);restart()};
-  $('lNext').onclick=function(){show(i+1);restart()};
   // 휴대폰: 옆으로 밀어서 넘기기
   var x0=null;band.style.touchAction='pan-y';
   band.addEventListener('pointerdown',function(e){x0=e.clientX});
