@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온마루 이끄는 사람들 슬라이드 시안</title>
+<meta name="claude:search" content="온마루 그룹 사이트의 '이끄는 사람들' 섹션을 슬라이드로 바꾼 시안 두 가지입니다. 큰 영문 이름 위로 한 사람씩 넘겨 보며, PC와 모바일 화면을 바꿔 볼 수 있습니다. 대학병원 의료진 소개 슬라이더와 같은 구조의 인물 소개 캐러셀입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--green:#137A54;--g2:#7fd7b1;--ink:#191b1d;--sub:#6b7076;--faint:#b7bbc0;--line:#e9ebed;--soft:#f4f5f6;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#eef0f1;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* 시안 고르는 바 */
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar .in{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.bar h1{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-right:auto}
+.seg{display:flex;background:var(--soft);border-radius:99px;padding:4px}
+.seg button{height:38px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible,.ctrl button:focus-visible,.names button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.desc{max-width:1280px;margin:0 auto;padding:22px 20px 0;font-size:15px;color:#4e5359}
+.desc b{color:var(--ink)}
+
+/* 미리보기 틀: PC = 넓게, 모바일 = 390px 폰 폭 */
+.stage{padding:22px 20px 60px}
+.frame{margin:0 auto;background:var(--bg);container-type:inline-size;container-name:f;overflow:hidden;transition:max-width .4s}
+.frame.pc{max-width:1280px;border-radius:12px}
+.frame.mo{max-width:390px;border-radius:36px;border:10px solid #191b1d}
+
+/* 섹션 (그룹 사이트 리더 섹션과 같은 머리) */
+.leaders{padding:120px 0 0}
+.wrap{max-width:1216px;margin:0 auto;padding:0 32px}
+.label{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:500;color:#4e5359}
+.label::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green)}
+.sec-h{margin-top:26px;font-size:clamp(30px,3.6cqi,46px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.head p{font-size:16px;color:var(--sub);margin-top:10px}
+
+/* 밴드 */
+.band{position:relative;height:760px;margin-top:40px;overflow:hidden}
+.band::after{content:"";position:absolute;left:0;bottom:-90px;width:100%;height:270px;z-index:3;pointer-events:none;background:linear-gradient(rgba(255,255,255,0) 10%,rgba(255,255,255,.6) 24%,rgba(255,255,255,.88) 40%,#fff 55%)}
+.nm{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:1;white-space:nowrap;font-size:clamp(96px,12cqi,176px);font-weight:800;letter-spacing:-.045em;line-height:1.4;pointer-events:none}
+.nm .ch{display:inline-block;margin:-.25em -.05em;padding:.25em .05em;background:linear-gradient(179deg,#8fe0bd 4%,var(--green) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;filter:blur(.05em);transform:translate3d(.25em,1em,0) skew(15deg,30deg) scale(2);transform-origin:0 100%;transition:opacity 1.5s cubic-bezier(.3,.19,.3,1),filter 1.5s cubic-bezier(.3,.19,.3,1),transform 1.5s cubic-bezier(.3,.19,.3,1);transition-delay:calc(var(--r,0)*75ms)}
+.nm .w{display:inline-block;white-space:nowrap}
+.nm.on .ch{opacity:1;filter:none;transform:none}
+.nm.out .ch{opacity:0;filter:blur(.16em);transform:none;transition:opacity .45s,filter .45s;transition-delay:0s}
+.ph{position:absolute;left:50%;z-index:2;opacity:0;transition:opacity .6s ease-in-out}
+.ph.on{opacity:1;transition-delay:.4s}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+
+/* 1안: 사진이 바탕에 스며듦 (병원 방식 그대로) */
+.v1 .ph{top:14%;height:86%;aspect-ratio:3/4;transform:translateX(-50%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+/* 2안: 그룹 카드처럼 둥근 사진 틀 */
+.v2 .ph{top:20%;height:72%;aspect-ratio:3/4;transform:translateX(-50%);border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,60,40,.35)}
+.v2 .band::after{height:200px}
+
+.info{position:absolute;left:max(calc((100% - 1216px)/2 + 32px),32px);bottom:56px;z-index:4;display:flex;flex-direction:column;gap:16px}
+.ctrl{display:flex;align-items:center;gap:10px;font-size:15px}
+.ctrl b{font-size:20px}
+.ctrl span{color:var(--faint)}
+.ctrl button{width:42px;height:42px;border-radius:50%;border:1px solid #c5c9ce;display:grid;place-items:center;background:#fff}
+.ctrl button:hover{background:var(--green);border-color:var(--green);color:#fff}
+.ctrl svg{width:18px;height:18px}
+.card{width:290px}
+.card .tag{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 14px;border-radius:99px;background:#eaf5ef;font-size:13px;font-weight:700;color:var(--green)}
+.card .tag i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--green))}
+.card .say{margin-top:20px;font-size:15px;font-weight:600;line-height:1.55;color:#4e5359}
+.card h3{margin-top:12px;font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.03em}
+.card h3 span{color:#9aa0a6;font-weight:500;margin:0 6px;font-size:.8em}
+.card .role{margin-top:4px;font-size:14px;font-weight:600;color:#8b9096}
+.card .go{margin-top:18px;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.card .go:hover{background:var(--green)}
+.card .go svg{width:14px;height:14px}
+.card .go[hidden]{display:none}
+.card .an{opacity:0;transform:translateY(60px);transition:opacity .9s ease-in-out,transform .9s ease-in-out;transition-delay:var(--d,0s)}
+.card.on .an{opacity:1;transform:none}
+.card.out .an{opacity:0;transform:none;transition:opacity .3s;transition-delay:0s}
+
+.thumbs{position:absolute;right:35px;bottom:40px;z-index:4;--tw:clamp(110px,11cqi,170px);width:calc(var(--tw)*2 + 28px);overflow:hidden;pointer-events:none}
+.thumbs::before{content:"";position:absolute;left:0;top:0;width:18%;height:100%;z-index:1;background:linear-gradient(to left,rgba(255,255,255,0),#fff)}
+.thumbs .row{display:flex;gap:28px;transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.thumbs .t{flex:0 0 var(--tw);aspect-ratio:3/4;overflow:hidden;opacity:.9}
+.v1 .thumbs .t{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.v2 .thumbs .t{border-radius:24px}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.thumbs small{display:block;position:absolute;right:0;top:-26px;font-size:12px;font-weight:600;color:var(--faint)}
+
+/* 2안: 아래 이름 목록 (사람이 늘어도 바로 찾기) */
+.names{display:none}
+.v2 .names{display:block;border-top:1px solid var(--line);margin-top:0;padding:26px 0 90px}
+.names .grp{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.names .grp::-webkit-scrollbar{display:none}
+.names .g{flex:none}
+.names .g p{font-size:13px;font-weight:600;color:var(--faint);margin-bottom:10px}
+.names .g div{display:flex;gap:8px}
+.names button{height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);font-size:15px;font-weight:600;color:#4e5359;white-space:nowrap;background:#fff}
+.names button:hover{border-color:var(--ink)}
+.names button[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}
+.v1 .after{height:90px}
+
+/* 모바일 (틀 폭 기준) */
+@container f (max-width:700px){
+  .leaders{padding-top:80px}
+  .wrap{padding:0 20px}
+  .head{flex-direction:column;align-items:flex-start}
+  .band{height:620px;margin-top:24px}
+  .nm{top:28px;left:0;right:0;transform:none;width:100%;white-space:normal;text-align:center;font-size:21cqi;line-height:1.05;padding:0 8px}
+  .nm .sp{display:none}
+  .nm .w{margin:0 .1em}
+  .v1 .ph{top:150px;height:470px;left:auto;right:-30px;transform:none}
+  .v2 .ph{top:150px;height:330px;left:auto;right:20px;transform:none;border-radius:28px}
+  .band::after{height:330px;bottom:-60px}
+  .info{left:20px;right:20px;bottom:22px;gap:12px}
+  .card{width:auto;max-width:250px}
+  .card .say{font-size:13px;margin-top:12px}
+  .card h3{font-size:21px;margin-top:8px}
+  .card .role{font-size:12px}
+  .card .go{height:40px;font-size:13px;margin-top:12px}
+  .ctrl button{width:40px;height:40px}
+  .thumbs{display:none}
+  .v2 .names{padding:20px 0 60px}
+  .names .grp{gap:20px}
+  .names button{height:40px;padding:0 14px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.nm .ch,.card .an,.ph{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}.v1 .ph,.v2 .ph{transform:translateX(-50%)!important}}
+.note{max-width:1280px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <h1>이끄는 사람들 · 슬라이드 시안</h1>
+  <div class="seg" role="group" aria-label="시안"><button id="b1" aria-pressed="true">1안 스며드는 사진</button><button id="b2" aria-pressed="false">2안 둥근 틀 + 이름 목록</button></div>
+  <div class="seg" role="group" aria-label="화면"><button id="bpc" aria-pressed="true">PC</button><button id="bmo" aria-pressed="false">모바일</button></div>
+</div></div>
+<p class="desc" id="desc"></p>
+
+<div class="stage"><div class="frame pc v1" id="frame">
+  <section class="leaders">
+    <div class="wrap">
+      <span class="label">Leaders</span>
+      <div class="head"><div><h2 class="sec-h">온마루를 이끄는 사람들</h2><p>계열사가 늘어도, 한 사람씩 천천히 소개합니다.</p></div></div>
+    </div>
+    <div class="band" id="band">
+      <p class="nm" id="nm" role="img"></p>
+      <div class="ph" id="ph"><img id="img" src="images/L-01.webp" alt=""></div>
+      <div class="info">
+        <div class="ctrl"><b id="cur">1</b><span>· <i id="tot" style="font-style:normal"></i></span><button id="prev" aria-label="이전 사람"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button id="next" aria-label="다음 사람"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="card" id="card">
+          <div class="an" style="--d:.2s"><span class="tag" id="tag"><i></i><b></b></span></div>
+          <p class="say an" style="--d:.4s" id="say"></p>
+          <h3 class="an" style="--d:.6s" id="name"></h3>
+          <p class="role an" style="--d:.7s" id="role"></p>
+          <a class="go an" style="--d:.85s" id="go" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+      <div class="thumbs" aria-hidden="true"><small>다음</small><div class="row" id="row"></div></div>
+    </div>
+    <div class="wrap names"><div class="grp" id="names"></div></div>
+    <div class="after"></div>
+  </section>
+</div></div>
+<p class="note">영문 이름 표기는 시안용으로 제가 정했어요. 사진·문구는 지금 그룹 사이트 그대로입니다.</p>
+
+<script>
+{
+const L=[
+ {en:'Baek Seungyeon',ko:'백승연',t:'CEO',co:'온마루 그룹',role:'온마루 그룹 대표',say:'서로 다른 하루를 맡아도, 지키는 마음은 하나여야 합니다.',c:'#137A54',img:'L-01',g:'지주회사',url:''},
+ {en:'Seo Jinho',ko:'서진호',t:'CEO',co:'마루에어',role:'마루에어 대표',say:'좋은 숫자만 말하면, 그다음부터는 아무도 질문하지 않습니다.',c:'#0B285A',img:'L-02',g:'계열사',url:'https://maru-air.pages.dev/'},
+ {en:'Kim Roun',ko:'김로운',t:'CEO',co:'MODE 매거진',role:'MODE 매거진 대표 · 편집장',say:'옷 이야기를 하지만, 결국은 하루 이야기를 씁니다.',c:'#A47864',img:'L-03',g:'계열사',url:'https://mode-magazine.pages.dev/'},
+ {en:'Han Dajeong',ko:'한다정',t:'CEO',co:'온하루',role:'온하루 대표',say:'아이의 하루가 궁금한 부모에게, 숨김없이 보여 드립니다.',c:'#3461C9',img:'L-04',g:'계열사',url:'https://onharu-b1k.pages.dev/'},
+ {en:'Jang Eunseo',ko:'장은서',t:'Chair',co:'새봄대학교',role:'새봄대학교 이사장',say:'배움이 한 사람의 하루를 바꾸는 곳을 만들겠습니다.',c:'#2B7470',img:'L-05',g:'학교법인 · 의료재단',url:'https://saebom-university.pages.dev/'},
+ {en:'Lee Seoha',ko:'이서하',t:'Director',co:'새봄대학교병원',role:'새봄대학교병원 원장',say:'아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다.',c:'#2B7470',img:'L-06',g:'학교법인 · 의료재단',url:'https://saebom-hospital.pages.dev/'}
+];
+const $=id=>document.getElementById(id),P='images/';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const frame=$('frame'),nm=$('nm'),card=$('card'),ph=$('ph'),img=$('img'),row=$('row');
+let i=0,busy=false,auto=null;
+const D={1:'<b>1안</b> 새봄대학교병원 의료진 슬라이드를 그대로 옮겼어요. 사진 가장자리가 하얀 바탕에 스며들고, 뒤에 온마루 그린 영문 이름이 흩어졌다 모입니다. 사람이 늘면 화살표와 오른쪽 “다음” 사진으로 넘겨요.',
+         2:'<b>2안</b> 같은 슬라이드에 지금 리더 카드처럼 둥근 사진 틀을 쓰고, 아래에 소속별 이름 목록을 붙였어요. 20명이 되어도 이름을 눌러 바로 그 사람으로 갈 수 있고, 목록은 옆으로 밀려 줄이 늘지 않습니다.'};
+row.innerHTML=L.concat(L).map(p=>'<div class="t"><img src="'+P+p.img+'.webp" alt="" loading="lazy"></div>').join('');
+$('tot').textContent=L.length;
+const groups=[...new Set(L.map(p=>p.g))];
+$('names').innerHTML=groups.map(g=>'<div class="g"><p>'+g+'</p><div>'+L.map((p,k)=>p.g===g?'<button data-k="'+k+'">'+p.ko+' · '+p.co+'</button>':'').join('')+'</div></div>').join('');
+function chars(t){const o=[3,10,6,2,9,5,1,8,4,0,7];let k=0;nm.setAttribute('aria-label',t);
+  nm.innerHTML=t.split(' ').map(w=>'<span class="w">'+[...w].map(c=>'<span class="ch" style="--r:'+o[(k++)%o.length]+'">'+c+'</span>').join('')+'</span>').join('<span class="ch sp">&nbsp;</span>')}
+function fill(p){
+  chars(p.en);
+  $('tag').style.setProperty('--c',p.c);$('tag').querySelector('b').textContent=p.co;
+  $('say').textContent=p.say;
+  $('name').innerHTML='';$('name').append(p.ko);const s=document.createElement('span');s.textContent='|';$('name').append(s,p.t);
+  $('role').textContent=p.role;
+  const go=$('go');go.hidden=!p.url;if(p.url)go.href=p.url;
+  img.src=P+p.img+'.webp';img.alt=p.ko+' '+p.role;
+  $('cur').textContent=i+1;
+  const tw=row.firstChild?row.firstChild.getBoundingClientRect().width+28:0;
+  row.style.transform='translateX('+(-((i+1)%L.length)*tw)+'px)';
+  document.querySelectorAll('#names button').forEach(b=>b.setAttribute('aria-current',+b.dataset.k===i));
+}
+function enter(){requestAnimationFrame(()=>requestAnimationFrame(()=>{nm.classList.add('on');card.classList.add('on');ph.classList.add('on')}))}
+function show(n){
+  if(busy||n===i)return;busy=true;i=(n+L.length)%L.length;
+  nm.classList.remove('on');card.classList.remove('on');ph.classList.remove('on');nm.classList.add('out');card.classList.add('out');
+  setTimeout(()=>{nm.classList.remove('out');card.classList.remove('out');fill(L[i]);enter();busy=false},reduce?0:500);
+}
+function restart(){clearInterval(auto);if(!reduce)auto=setInterval(()=>{if(!document.hidden)show(i+1)},6000)}
+$('prev').onclick=()=>{show(i-1);restart()};
+$('next').onclick=()=>{show(i+1);restart()};
+$('names').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.k);restart()}};
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'){show(i-1);restart()}if(e.key==='ArrowRight'){show(i+1);restart()}});
+// 모바일: 옆으로 밀어서 넘기기
+let x0=null;const band=$('band');
+band.addEventListener('pointerdown',e=>{x0=e.clientX});
+band.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));restart()}});
+band.style.touchAction='pan-y';
+// 시안·화면 바꾸기
+function setV(v){frame.classList.toggle('v1',v===1);frame.classList.toggle('v2',v===2);$('b1').setAttribute('aria-pressed',v===1);$('b2').setAttribute('aria-pressed',v===2);$('desc').innerHTML=D[v];fill(L[i])}
+function setW(m){frame.classList.toggle('pc',!m);frame.classList.toggle('mo',m);$('bpc').setAttribute('aria-pressed',!m);$('bmo').setAttribute('aria-pressed',m);setTimeout(()=>fill(L[i]),450)}
+$('b1').onclick=()=>setV(1);$('b2').onclick=()=>setV(2);
+$('bpc').onclick=()=>setW(false);$('bmo').onclick=()=>setW(true);
+new ResizeObserver(()=>fill(L[i])).observe(frame);
+setV(1);if(innerWidth<760)setW(true);
+fill(L[0]);
+if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){enter();restart();o.disconnect()}},{threshold:.3});io.observe(band)}else enter();
+}
+</script>
+</body>
+</html>
