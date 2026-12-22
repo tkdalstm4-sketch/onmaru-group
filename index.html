@@ -255,7 +255,7 @@
   .l-photo{position:absolute;left:50%;top:14%;height:86%;aspect-ratio:3/4;transform:translateX(-50%);z-index:2;opacity:0;transition:opacity .6s ease-in-out;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%);mask-composite:intersect}
-  .l-photo.wide{aspect-ratio:5/4;top:22%;height:78%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 14%)}
+  .l-photo.wide{aspect-ratio:5/4;top:30%;height:66%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 12%,#000 78%,transparent)}
   .l-photo.on{opacity:1;transition-delay:.4s}
   .l-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
   .l-info{position:absolute;left:max(calc((100% - var(--max))/2 + 32px),32px);bottom:56px;z-index:4;display:flex;flex-direction:column;gap:16px}
@@ -274,7 +274,8 @@
   .l-card .tag .pt-logo img{height:26px}
   .l-card .say{margin-top:20px;font-size:15px;font-weight:600;line-height:1.55;color:#4e5359}
   .l-card h3{margin-top:12px;font-size:26px;font-weight:700;line-height:1.25;letter-spacing:-.03em}
-  .l-card h3 span{color:#9aa0a6;font-weight:500;margin:0 6px;font-size:.8em}
+  .l-card h3 .t{white-space:nowrap;font-weight:700}
+  .l-card h3 .t span{color:#9aa0a6;font-weight:500;margin:0 6px;font-size:.8em}
   .l-card .role{margin-top:4px;font-size:14px;font-weight:600;color:#8b9096}
   .l-card .go{margin-top:18px;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;transition:background .2s}
   .l-card .go:hover{background:var(--green)}
@@ -676,7 +677,7 @@
         <div class="l-card" id="lCard" aria-live="polite">
           <div class="an tag" style="--d:.2s" id="lTag"></div>
           <p class="say an" style="--d:.4s" id="lSay">서로 다른 하루를 맡아도, 지키는 마음은 하나여야 합니다.</p>
-          <h3 class="an" style="--d:.6s" id="lWho">백승연<span>|</span>CEO</h3>
+          <h3 class="an" style="--d:.6s" id="lWho">백승연 <b class="t"><span>|</span>CEO</b></h3>
           <p class="role an" style="--d:.7s" id="lRole">온마루 그룹 대표</p>
           <a class="go an" style="--d:.85s" id="lGo" target="_blank" rel="noopener" hidden>사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
@@ -804,7 +805,7 @@
     var tag=$('lTag');
     if(p.html){tag.innerHTML=p.html}else{tag.innerHTML='';var li=document.createElement('img');li.src=p.logo;li.alt=p.co+' 로고';if(p.s)li.className='s';tag.appendChild(li)}
     $('lSay').textContent=p.say;
-    var who=$('lWho');who.textContent=p.who;var sp=document.createElement('span');sp.textContent='|';who.appendChild(sp);who.appendChild(document.createTextNode(p.t));
+    var who=$('lWho');who.textContent=p.who+' ';var tb=document.createElement('b');tb.className='t';var sp=document.createElement('span');sp.textContent='|';tb.appendChild(sp);tb.appendChild(document.createTextNode(p.t));who.appendChild(tb);
     $('lRole').textContent=p.role;
     var go=$('lGo');go.hidden=!p.url;if(p.url)go.href=p.url;
     ph.classList.toggle('wide',!!p.wide);
