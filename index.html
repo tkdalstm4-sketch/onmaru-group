@@ -19,6 +19,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- 마루PT 부분만: 마루PT 사이트와 같은 카카오 큰글자/작은글자 산스 -->
+<!-- 이끄는 사람들 영문 이름: 새봄대학교병원 의료진 슬라이드와 같은 글꼴 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-big-sans@5.2.1/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-small-sans@5.2.1/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-small-sans@5.2.1/700.css">
@@ -240,24 +242,52 @@
   .g-mark{margin-top:auto;padding-top:48px;min-height:104px;display:flex;align-items:flex-end}
   .g-mark img{width:auto;max-width:100%}
 
-  /* 8. Leaders */
-  .leaders{padding:180px 0 160px}
-  .lgrid{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:72px}
-  .people{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .person .ph{border-radius:var(--r);aspect-ratio:3/4;display:grid;place-items:center;font-size:clamp(64px,7vw,96px);font-weight:800;color:#fff;letter-spacing:-.04em;position:relative;overflow:hidden}
-  .people{row-gap:56px}
-  .p-group .ph{background:linear-gradient(160deg,#1f9467,#0f5f42)}
-  .p-maru .ph{background:linear-gradient(160deg,#1d4c99,var(--maru))}
-  .p-mode .ph{background:linear-gradient(160deg,#c09a87,#7d5644)}
-  .p-onharu .ph{background:linear-gradient(160deg,#5b84e0,#2448a3)}
-  .ph em{position:absolute;left:20px;top:20px;z-index:1;font-style:normal;font-size:13px;font-weight:700;letter-spacing:0;color:#7fd7b1;border:1px solid rgba(127,215,177,.5);border-radius:99px;padding:4px 12px}
-  .person .ph.photo{background:var(--soft)}
-  .ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .ph.photo em{background:rgba(20,22,24,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .person h3{margin-top:20px;font-size:20px;font-weight:700;letter-spacing:-.02em}
-  .person h3 span{color:#9aa0a6;font-weight:500;margin:0 6px}
-  .person .role{margin-top:2px;font-size:14px;font-weight:600;color:#8b9096}
-  .person .say{margin-top:10px;font-size:15px;color:#4e5359;line-height:1.65}
+  /* 8. Leaders — 새봄대학교병원 의료진 슬라이드 방식 (사진이 바탕에 스며듦 + 뒤 영문 이름 + 정보 카드 + 다음 사람) */
+  .leaders{padding:180px 0 120px}
+  .lhead{display:flex;flex-direction:column;gap:0}
+  .lband{position:relative;height:clamp(640px,82vh,860px);margin-top:40px;overflow:hidden}
+  .lband::after{content:"";position:absolute;left:0;bottom:-90px;width:100%;height:270px;z-index:3;pointer-events:none;background:linear-gradient(rgba(255,255,255,0) 10%,rgba(255,255,255,.6) 24%,rgba(255,255,255,.88) 40%,#fff 55%)}
+  .l-name{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:1;white-space:nowrap;font-family:"Marcellus","Times New Roman",serif;font-size:clamp(96px,10vw,168px);font-weight:400;letter-spacing:-.02em;line-height:1.5;padding:0 10px;pointer-events:none}
+  .l-name .ch{display:inline-block;margin:-.25em -.1em;padding:.25em .1em;background:linear-gradient(179deg,#8fe0bd 4%,var(--green) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;filter:blur(.05em);transform:translate3d(.25em,1em,0) skew(15deg,30deg) scale(2);transform-origin:0 100%;transition:opacity 1.5s cubic-bezier(.3,.19,.3,1),filter 1.5s cubic-bezier(.3,.19,.3,1),transform 1.5s cubic-bezier(.3,.19,.3,1);transition-delay:calc(var(--r,0)*75ms)}
+  .l-name .w{display:inline-block;white-space:nowrap}
+  .l-name.on .ch{opacity:1;filter:none;transform:none}
+  .l-name.out .ch{opacity:0;filter:blur(.16em);transform:none;transition:opacity .45s,filter .45s;transition-delay:0s}
+  .l-photo{position:absolute;left:50%;top:14%;height:86%;aspect-ratio:3/4;transform:translateX(-50%);z-index:2;opacity:0;transition:opacity .6s ease-in-out;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%);mask-composite:intersect}
+  .l-photo.wide{aspect-ratio:5/4;top:22%;height:78%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 14%)}
+  .l-photo.on{opacity:1;transition-delay:.4s}
+  .l-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .l-info{position:absolute;left:max(calc((100% - var(--max))/2 + 32px),32px);bottom:56px;z-index:4;display:flex;flex-direction:column;gap:16px}
+  .l-ctrl{display:flex;align-items:center;gap:10px;font-size:15px}
+  .l-ctrl b{font-size:20px}
+  .l-ctrl span{color:var(--faint)}
+  .l-ctrl button{width:42px;height:42px;border-radius:50%;border:1px solid #c5c9ce;display:grid;place-items:center;background:#fff;transition:background .2s,border-color .2s,color .2s}
+  .l-ctrl button:hover{background:var(--green);border-color:var(--green);color:#fff}
+  .l-ctrl button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .l-ctrl svg{width:18px;height:18px}
+  .l-card{width:300px}
+  .l-card .tag{display:flex;align-items:center;height:30px}
+  .l-card .tag img{height:24px;width:auto}
+  .l-card .tag img.s{height:28px}
+  .l-card .tag .pt-logo{font-size:20px;gap:7px}
+  .l-card .tag .pt-logo img{height:26px}
+  .l-card .say{margin-top:20px;font-size:15px;font-weight:600;line-height:1.55;color:#4e5359}
+  .l-card h3{margin-top:12px;font-size:26px;font-weight:700;line-height:1.25;letter-spacing:-.03em}
+  .l-card h3 span{color:#9aa0a6;font-weight:500;margin:0 6px;font-size:.8em}
+  .l-card .role{margin-top:4px;font-size:14px;font-weight:600;color:#8b9096}
+  .l-card .go{margin-top:18px;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;transition:background .2s}
+  .l-card .go:hover{background:var(--green)}
+  .l-card .go svg{width:14px;height:14px}
+  .l-card .go[hidden]{display:none}
+  .l-card .an{opacity:0;transform:translateY(60px);transition:opacity .9s ease-in-out,transform .9s ease-in-out;transition-delay:var(--d,0s)}
+  .l-card.on .an{opacity:1;transform:none}
+  .l-card.out .an{opacity:0;transform:none;transition:opacity .3s;transition-delay:0s}
+  .l-thumbs{position:absolute;right:max(calc((100% - var(--max))/2 + 32px),32px);bottom:40px;z-index:4;--tw:clamp(110px,10vw,160px);width:calc(var(--tw)*2 + 28px);overflow:hidden;pointer-events:none}
+  .l-thumbs::before{content:"";position:absolute;left:0;top:0;width:18%;height:100%;z-index:1;background:linear-gradient(to left,rgba(255,255,255,0),#fff)}
+  .l-thumbs .row{display:flex;gap:28px;transition:transform .8s cubic-bezier(.5,0,.2,1)}
+  .l-thumbs .t{flex:0 0 var(--tw);aspect-ratio:3/4;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .l-thumbs img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 
   /* 9. 마무리 */
   .closing{padding:160px 0 200px;text-align:center;position:relative;overflow:hidden}
@@ -274,6 +304,8 @@
   footer .copy{margin-top:48px;padding-top:24px;border-top:1px solid #2c3033}
 
   @media (prefers-reduced-motion:reduce){
+    .l-name .ch,.l-card .an{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+    .l-photo{opacity:1!important;transition:none!important}
     .rv,.bl{opacity:1;transform:none;filter:none;transition:none}
     .glow,.scroll-cue::after{animation:none}
     .panel.on .q,.panel.on .tl li,.panel.on figure{animation:none}
@@ -328,11 +360,27 @@
     .g3,.g2,.g4{grid-template-columns:1fr}
     .g-item{padding:26px 0 32px}
     .g-mark{padding-top:28px;min-height:0}
-    .leaders{padding:110px 0 100px}
-    .lgrid{grid-template-columns:1fr;margin-top:40px}
-    .people{grid-template-columns:1fr 1fr;gap:36px 14px}
-    .ph em{left:12px;top:12px;font-size:11px;padding:3px 9px}
-    .person .say{font-size:14px}
+    .leaders{padding:110px 0 70px}
+    .lband{height:620px;margin-top:24px}
+    .l-name{top:24px;left:0;right:0;transform:none;width:100%;white-space:normal;text-align:center;font-size:17vw;line-height:1.08;padding:0 8px}
+    .l-name .sp{display:none}
+    .l-name .w{margin:0 .1em}
+    .l-photo{top:150px;height:470px;left:auto;right:-30px;transform:none}
+    .l-photo.wide{top:170px;height:auto;width:110%;right:-14%}
+    .lband::after{height:330px;bottom:-60px}
+    .l-info{left:20px;right:20px;bottom:22px;gap:12px}
+    .l-card{width:auto;max-width:250px}
+    .l-card .tag{height:24px}
+    .l-card .tag img{height:19px}
+    .l-card .tag img.s{height:22px}
+    .l-card .tag .pt-logo{font-size:16px}
+    .l-card .tag .pt-logo img{height:21px}
+    .l-card .say{font-size:13px;margin-top:12px}
+    .l-card h3{font-size:21px;margin-top:8px}
+    .l-card .role{font-size:12px}
+    .l-card .go{height:40px;font-size:13px;margin-top:12px}
+    .l-ctrl button{width:40px;height:40px}
+    .l-thumbs{display:none}
     .closing{padding:110px 0 130px}
     .fgrid{grid-template-columns:1fr 1fr}
     .fgrid>div:first-child{grid-column:1/-1}
@@ -614,51 +662,26 @@
     </div>
   </section>
 
-  <!-- 8. Leaders -->
+  <!-- 8. Leaders (슬라이드: 사람이 늘어도 한 사람씩. 사람 추가는 아래 script의 LEADERS 배열에) -->
   <section class="leaders" id="leaders">
-    <div class="wrap">
+    <div class="wrap lhead">
+      <span class="label rv">Leaders</span>
       <h2 class="sec-h bl">온마루를 이끄는 사람들</h2>
-      <div class="lgrid">
-        <div><span class="label rv">Leaders</span></div>
-        <div class="people">
-          <article class="person p-group rv">
-            <div class="ph photo"><img src="images/leaders/L-01.webp" alt="백승연 온마루 그룹 대표" loading="lazy"></div>
-            <h3>백승연<span>|</span>CEO</h3>
-            <p class="role">온마루 그룹 대표</p>
-            <p class="say">서로 다른 하루를 맡아도, 지키는 마음은 하나여야 합니다.</p>
-          </article>
-          <article class="person p-maru rv" style="--d:.08s">
-            <div class="ph photo"><img src="images/leaders/L-02.webp" alt="서진호 마루에어 대표" loading="lazy"></div>
-            <h3>서진호<span>|</span>CEO</h3>
-            <p class="role">마루에어 대표</p>
-            <p class="say">좋은 숫자만 말하면, 그다음부터는 아무도 질문하지 않습니다.</p>
-          </article>
-          <article class="person p-mode rv" style="--d:.16s">
-            <div class="ph photo"><img src="images/leaders/L-03.webp" alt="김로운 MODE 매거진 대표 겸 편집장" loading="lazy"></div>
-            <h3>김로운<span>|</span>CEO</h3>
-            <p class="role">MODE 매거진 대표 · 편집장</p>
-            <p class="say">옷 이야기를 하지만, 결국은 하루 이야기를 씁니다.</p>
-          </article>
-          <article class="person p-onharu rv">
-            <div class="ph photo"><img src="images/leaders/L-04.webp" alt="한다정 온하루 대표" loading="lazy"></div>
-            <h3>한다정<span>|</span>CEO</h3>
-            <p class="role">온하루 대표</p>
-            <p class="say">아이의 하루가 궁금한 부모에게, 숨김없이 보여 드립니다.</p>
-          </article>
-          <article class="person rv" style="--d:.08s">
-            <div class="ph photo"><img src="images/leaders/L-05.webp" alt="장은서 새봄대학교 이사장" loading="lazy"></div>
-            <h3>장은서<span>|</span>Chair</h3>
-            <p class="role">새봄대학교 이사장</p>
-            <p class="say">배움이 한 사람의 하루를 바꾸는 곳을 만들겠습니다.</p>
-          </article>
-          <article class="person rv" style="--d:.16s">
-            <div class="ph photo"><img src="images/leaders/L-06.webp" alt="이서하 새봄대학교병원 원장" loading="lazy"></div>
-            <h3>이서하<span>|</span>Director</h3>
-            <p class="role">새봄대학교병원 원장</p>
-            <p class="say">아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다.</p>
-          </article>
+    </div>
+    <div class="lband" id="lband">
+      <p class="l-name" id="lName" role="img" aria-label="Baek Seungyeon"></p>
+      <div class="l-photo" id="lPhoto"><img id="lImg" src="images/leaders/L-01.webp" alt="백승연 온마루 그룹 대표"></div>
+      <div class="l-info">
+        <div class="l-ctrl"><b id="lCur">1</b><span>· <i id="lTot" style="font-style:normal">7</i></span><button id="lPrev" type="button" aria-label="이전 사람"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button id="lNext" type="button" aria-label="다음 사람"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="l-card" id="lCard" aria-live="polite">
+          <div class="an tag" style="--d:.2s" id="lTag"></div>
+          <p class="say an" style="--d:.4s" id="lSay">서로 다른 하루를 맡아도, 지키는 마음은 하나여야 합니다.</p>
+          <h3 class="an" style="--d:.6s" id="lWho">백승연<span>|</span>CEO</h3>
+          <p class="role an" style="--d:.7s" id="lRole">온마루 그룹 대표</p>
+          <a class="go an" style="--d:.85s" id="lGo" target="_blank" rel="noopener" hidden>사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
       </div>
+      <div class="l-thumbs" aria-hidden="true"><div class="row" id="lRow"></div></div>
     </div>
   </section>
 
@@ -751,6 +774,61 @@
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll);
   frame();
+})();
+
+// 이끄는 사람들 슬라이드 (새봄대학교병원 의료진 슬라이드와 같은 방식)
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LG='images/logos/',PH='images/leaders/';
+  var PT='<span class="pt-logo" role="img" aria-label="마루PT"><img src="images/logos/maru-pt-symbol.svg" alt="" width="32" height="32"><span>마루<b>PT</b></span></span>';
+  var LEADERS=[
+    {en:'Baek Seungyeon',who:'백승연',t:'CEO',co:'온마루 그룹',role:'온마루 그룹 대표',say:'서로 다른 하루를 맡아도, 지키는 마음은 하나여야 합니다.',img:'L-01',logo:'images/brand/onmaru-group_horizontal_en_color.svg',url:''},
+    {en:'Seo Jinho',who:'서진호',t:'CEO',co:'마루에어',role:'마루에어 대표',say:'좋은 숫자만 말하면, 그다음부터는 아무도 질문하지 않습니다.',img:'L-02',logo:LG+'maru-air.svg',url:'https://maru-air.pages.dev/'},
+    {en:'Kim Roun',who:'김로운',t:'CEO',co:'MODE 매거진',role:'MODE 매거진 대표 · 편집장',say:'옷 이야기를 하지만, 결국은 하루 이야기를 씁니다.',img:'L-03',logo:LG+'mode.png',url:'https://mode-magazine.pages.dev/'},
+    {en:'Han Dajeong',who:'한다정',t:'CEO',co:'온하루',role:'온하루 대표',say:'아이의 하루가 궁금한 부모에게, 숨김없이 보여 드립니다.',img:'L-04',logo:LG+'onharu.png',url:'https://onharu-b1k.pages.dev/'},
+    {en:'Co-CEOs',who:'한태오 · 정우진 · 최유나',t:'Co-CEO',co:'마루PT',role:'마루PT 공동대표',say:'아프지 않게, 꾸준하게.',img:'L-07',wide:1,html:PT,url:'https://maru-pt.pages.dev/'},
+    {en:'Jang Eunseo',who:'장은서',t:'Chair',co:'새봄대학교',role:'새봄대학교 이사장',say:'배움이 한 사람의 하루를 바꾸는 곳을 만들겠습니다.',img:'L-05',logo:LG+'saebom-univ.svg',s:1,url:'https://saebom-university.pages.dev/'},
+    {en:'Lee Seoha',who:'이서하',t:'Director',co:'새봄대학교병원',role:'새봄대학교병원 원장',say:'아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다.',img:'L-06',logo:LG+'saebom-hospital.svg',s:1,url:'https://saebom-hospital.pages.dev/'}
+  ];
+  var $=function(id){return document.getElementById(id)};
+  var band=$('lband');if(!band)return;
+  var nm=$('lName'),card=$('lCard'),ph=$('lPhoto'),img=$('lImg'),row=$('lRow'),i=0,busy=false,auto=null;
+  row.innerHTML=LEADERS.concat(LEADERS).map(function(p){return '<div class="t"><img src="'+PH+p.img+'.webp" alt="" loading="lazy"></div>'}).join('');
+  $('lTot').textContent=LEADERS.length;
+  function chars(t){
+    var o=[3,10,6,2,9,5,1,8,4,0,7],k=0;nm.setAttribute('aria-label',t);
+    nm.innerHTML=t.split(' ').map(function(w){return '<span class="w">'+w.split('').map(function(c){return '<span class="ch" style="--r:'+o[(k++)%o.length]+'">'+c+'</span>'}).join('')+'</span>'}).join('<span class="ch sp">&nbsp;</span>');
+  }
+  function fill(p){
+    chars(p.en);
+    var tag=$('lTag');
+    if(p.html){tag.innerHTML=p.html}else{tag.innerHTML='';var li=document.createElement('img');li.src=p.logo;li.alt=p.co+' 로고';if(p.s)li.className='s';tag.appendChild(li)}
+    $('lSay').textContent=p.say;
+    var who=$('lWho');who.textContent=p.who;var sp=document.createElement('span');sp.textContent='|';who.appendChild(sp);who.appendChild(document.createTextNode(p.t));
+    $('lRole').textContent=p.role;
+    var go=$('lGo');go.hidden=!p.url;if(p.url)go.href=p.url;
+    ph.classList.toggle('wide',!!p.wide);
+    img.src=PH+p.img+'.webp';img.alt=p.who+' '+p.role;
+    $('lCur').textContent=i+1;
+    var tw=row.firstChild?row.firstChild.getBoundingClientRect().width+28:0;
+    row.style.transform='translateX('+(-((i+1)%LEADERS.length)*tw)+'px)';
+  }
+  function enter(){requestAnimationFrame(function(){requestAnimationFrame(function(){nm.classList.add('on');card.classList.add('on');ph.classList.add('on')})})}
+  function show(n){
+    if(busy)return;busy=true;i=(n+LEADERS.length)%LEADERS.length;
+    nm.classList.remove('on');card.classList.remove('on');ph.classList.remove('on');nm.classList.add('out');card.classList.add('out');
+    setTimeout(function(){nm.classList.remove('out');card.classList.remove('out');fill(LEADERS[i]);enter();busy=false},reduce?0:500);
+  }
+  function restart(){clearInterval(auto);if(!reduce)auto=setInterval(function(){if(!document.hidden)show(i+1)},6000)}
+  $('lPrev').onclick=function(){show(i-1);restart()};
+  $('lNext').onclick=function(){show(i+1);restart()};
+  // 휴대폰: 옆으로 밀어서 넘기기
+  var x0=null;band.style.touchAction='pan-y';
+  band.addEventListener('pointerdown',function(e){x0=e.clientX});
+  band.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));restart()}});
+  window.addEventListener('resize',function(){fill(LEADERS[i])});
+  fill(LEADERS[0]);
+  if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){enter();restart();o.disconnect()}},{threshold:.3}).observe(band)}else{enter()}
 })();
 </script>
 </body>
