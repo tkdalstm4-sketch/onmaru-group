@@ -670,7 +670,7 @@
     </div>
     <div class="lband" id="lband">
       <p class="l-name" id="lName" role="img" aria-label="Baek Seungyeon"></p>
-      <div class="l-photo" id="lPhoto"><img id="lImg" src="images/leaders/L-01-cut.webp" alt="백승연 온마루 그룹 대표"></div>
+      <div class="l-photo" id="lPhoto"><img id="lImg" src="images/leaders/L-01-cut.webp?v=2" alt="백승연 온마루 그룹 대표"></div>
       <div class="l-info">
         <div class="l-ctrl"><b id="lCur">1</b><span>· <i id="lTot" style="font-style:normal">7</i></span></div>
         <div class="l-card" id="lCard" aria-live="polite">
@@ -808,7 +808,7 @@
     $('lRole').textContent=p.role;
     var go=$('lGo');go.hidden=!p.url;if(p.url)go.href=p.url;
     ph.classList.toggle('wide',!!p.wide);
-    img.src=PH+p.img+'-cut.webp';img.alt=p.who+' '+p.role;
+    img.src=PH+p.img+'-cut.webp?v=2';img.alt=p.who+' '+p.role;
     $('lCur').textContent=i+1;
     var tw=row.firstChild?row.firstChild.getBoundingClientRect().width+28:0;
     row.style.transform='translateX('+(-((i+1)%LEADERS.length)*tw)+'px)';
