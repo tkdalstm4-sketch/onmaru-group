@@ -165,7 +165,8 @@
   /* 마루PT: 다크 버건디 #9E1B32 + 검정 #111111 + 흰색. 사진 오면 바꾸기 */
   .c-marupt{--c:var(--marupt)}
   .card.c-marupt{background:linear-gradient(165deg,#9E1B32 0%,#5a1020 58%,#111111 100%)}
-  .card.c-marupt::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.38) 100%);opacity:1}
+  .card.c-marupt img{object-position:center 30%}
+  .card.c-marupt::after{background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.18) 40%,rgba(17,17,17,.45) 70%,color-mix(in srgb,var(--marupt) 55%,#111) 100%);opacity:1}
   .card .mark .wm{display:inline-flex;align-items:center;gap:12px;font-size:clamp(30px,3vw,42px);line-height:1;font-weight:800;letter-spacing:-.04em}
   .card .mark .wm img{position:static;width:auto;height:1.15em;z-index:auto;transition:none}
   .card:hover .mark .wm img{transform:none}
@@ -470,8 +471,9 @@
           <p>모바일에서 읽는 패션 매거진. 월호 25권, 스페셜 12권을 펴냈습니다.</p>
           <a class="go" href="https://mode-magazine.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(MODE 매거진, 새 탭)</span></a>
         </article>
-        <!-- 마루PT: 사진 정해지면 바꾸기 -->
+        <!-- 마루PT: 사진 = maru-pt 저장소 인트로 메인 사진 IN-01 -->
         <article class="card c-marupt pt-font rv" style="--d:.1s">
+          <img src="images/g-marupt.webp" alt="" loading="lazy">
           <div class="mark"><span class="wm" role="img" aria-label="마루PT"><img src="images/logos/maru-pt-symbol-white.svg" alt="" width="32" height="32">마루PT</span><small>마루PT · 헬스</small></div>
           <p>아프지 않게, 꾸준하게. 새봄대학교병원 물리치료사 세 명이 함께 만든 재활·일반 PT 스튜디오.</p>
           <a class="go" href="https://maru-pt.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(마루PT, 새 탭)</span></a>
