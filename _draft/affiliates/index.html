@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온마루 계열사 카드 배치 시안</title>
-<meta name="claude:search" content="온마루 그룹 사이트의 계열사 소개 카드 섹션을 세 가지 배치로 비교하는 시안입니다. 지금 배치와 함께 가로 슬라이드, 업종 탭과 그리드, 로고 목록과 큰 카드 안을 PC와 모바일 화면으로 바꿔 보고, 계열사가 6곳에서 10곳으로 늘었을 때 섹션 높이가 어떻게 달라지는지 확인합니다. 기업 계열사 소개 페이지 레이아웃 비교 목업입니다.">
+<meta name="claude:search" content="온마루 그룹 사이트의 계열사 소개 섹션을 로고 목록과 큰 카드로 바꾼 3안에서, 큰 카드의 로고와 기업명·업종 크기를 세 단계로 키운 시안입니다. 크기별로 바꿔 보고 PC와 모바일 화면, 계열사 6곳과 10곳을 비교합니다. 기업 계열사 소개 카드 타이포그래피 비교 목업입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-big-sans@5.2.1/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-small-sans@5.2.1/400.css">
@@ -182,6 +182,49 @@ img{display:block;max-width:100%}
 .v2 .tap{display:none;position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .v2 .tap svg{width:14px;height:14px;margin:8px}
 
+
+/* 큰 카드 이름·업종 */
+.card .mark small.nb b{font-weight:700}
+.card .mark small.nb span::before{content:" · "}
+.card .mark{transition:none}
+/* A 크게 */
+.sz1 .card .mark{top:24%}
+.sz1 .card .mark .logo{height:56px}
+.sz1 .card .mark .wm{font-size:56px}
+.sz1 .card .mark small.nb{margin-top:18px;font-size:20px;opacity:1}
+.sz1 .card .mark small.nb span{opacity:.75;font-weight:500}
+/* B 더 크게 */
+.sz2 .card .mark{top:22%}
+.sz2 .card .mark .logo{height:72px}
+.sz2 .card .mark .wm{font-size:68px;gap:16px}
+.sz2 .card .mark small.nb{margin-top:22px;opacity:1;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sz2 .card .mark small.nb b{font-size:28px;letter-spacing:-.03em;line-height:1.2}
+.sz2 .card .mark small.nb span{font-size:15px;font-weight:600;height:32px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.55);display:inline-flex;align-items:center}
+.sz2 .card .mark small.nb span::before{content:none}
+/* C 가장 크게 */
+.sz3 .card .mark{top:18%}
+.sz3 .card .mark .logo{height:92px;max-width:84%}
+.sz3 .card .mark .wm{font-size:84px;gap:18px}
+.sz3 .card .mark small.nb{margin-top:26px;opacity:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sz3 .card .mark small.nb b{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.sz3 .card .mark small.nb span{font-size:18px;font-weight:500;opacity:.8}
+.sz3 .card .mark small.nb span::before{content:none}
+.sz3 .card p{font-size:14px;bottom:84px}
+.card.new .mark small.nb span{opacity:1}
+@container f (max-width:700px){
+  .sz1 .card .mark .logo{height:40px}.sz1 .card .mark .wm{font-size:40px}
+  .sz1 .card .mark small.nb{font-size:17px;margin-top:14px}
+  .sz2 .card .mark .logo{height:50px}.sz2 .card .mark .wm{font-size:48px}
+  .sz2 .card .mark small.nb{margin-top:16px;gap:10px}
+  .sz2 .card .mark small.nb b{font-size:22px}
+  .sz2 .card .mark small.nb span{font-size:13px;height:28px;padding:0 13px}
+  .sz3 .card .mark{top:16%}
+  .sz3 .card .mark .logo{height:62px}.sz3 .card .mark .wm{font-size:58px}
+  .sz3 .card .mark small.nb{margin-top:18px}
+  .sz3 .card .mark small.nb b{font-size:28px}
+  .sz3 .card .mark small.nb span{font-size:15px}
+  .sz3 .card p{font-size:13px}
+}
 /* 설명 아래 장단점 */
 .notes{max-width:1280px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .notes div{background:#fff;border-radius:18px;padding:22px 24px}
@@ -195,9 +238,9 @@ img{display:block;max-width:100%}
 </head>
 <body>
 <div class="bar"><div class="in">
-  <h1>계열사 카드 배치 시안</h1>
+  <h1>3안 큰 카드 글자 크기 시안</h1>
   <div class="seg" id="segV" role="group" aria-label="시안">
-    <button data-v="0">지금</button><button data-v="1" aria-pressed="true">1안 가로 슬라이드</button><button data-v="2">2안 업종 탭</button><button data-v="3">3안 목록 + 큰 카드</button>
+    <button data-v="0">3안 지금 크기</button><button data-v="1" aria-pressed="true">A 크게</button><button data-v="2">B 더 크게</button><button data-v="3">C 가장 크게</button>
   </div>
   <div class="seg" id="segN" role="group" aria-label="계열사 수">
     <button data-n="6" aria-pressed="true">지금 6곳</button><button data-n="10">10곳이 되면</button>
@@ -215,9 +258,9 @@ img{display:block;max-width:100%}
 <div class="stage"><div class="frame pc" id="frame"><section class="sec" id="sec"></section></div></div>
 
 <div class="notes" id="notes">
-  <div class="pick"><h3>1안 가로 슬라이드</h3><ul><li>지금 사진 카드를 그대로 씁니다.</li><li>몇 곳이 되어도 섹션 높이가 같습니다.</li><li>뒤쪽 계열사는 넘겨야 보입니다. 다 보이는 목록은 아래 그룹 안내에 이미 있어요.</li></ul></div>
-  <div><h3>2안 업종 탭</h3><ul><li>교육·보건처럼 업종별로 골라 봅니다.</li><li>처음엔 6곳만, 나머지는 더 보기로 엽니다.</li><li>한 곳뿐인 업종은 탭이 조금 비어 보입니다.</li></ul></div>
-  <div><h3>3안 목록 + 큰 카드</h3><ul><li>계열사 하나가 한 줄이라 늘어도 조금만 길어집니다.</li><li>PC는 고른 곳을 큰 사진으로, 모바일은 펼쳐서 봅니다.</li><li>사진은 한 번에 하나만 보입니다.</li></ul></div>
+  <div><h3>A 크게</h3><ul><li>로고 56px, 기업명·업종 20px 한 줄.</li><li>지금 카드와 느낌이 가장 비슷하고 사진이 가장 많이 보입니다.</li></ul></div>
+  <div class="pick"><h3>B 더 크게</h3><ul><li>로고 72px, 기업명 28px, 업종은 알약으로 따로.</li><li>이름이 확실히 읽히고, 업종이 한눈에 구분됩니다. 사진도 충분히 남습니다.</li></ul></div>
+  <div><h3>C 가장 크게</h3><ul><li>로고 92px, 기업명 38px, 업종 18px.</li><li>포스터처럼 가장 강하지만 사진 속 얼굴과 글자가 겹치는 카드가 생깁니다.</li></ul></div>
 </div>
 
 <script>
@@ -235,10 +278,10 @@ const CO=[
 ];
 const NEW=n=>({k:'new',name:'새 계열사 '+n,biz:'새 계열사',org:'앞으로 합류할 계열사',isNew:1,desc:'계열사가 늘면 이 자리에 들어옵니다. 늘어난 모습을 보여 주는 빈 자리예요.'});
 const TEXT={
-  0:['지금 사이트','3열로 엇갈려 쌓입니다. 계열사가 늘면 PC는 줄이 늘고, 모바일은 큰 카드가 한 장씩 아래로 쌓입니다.'],
-  1:['1안 가로 슬라이드','지금 카드를 한 줄로 놓고 옆으로 넘겨 봅니다. <b>몇 곳이 되어도 높이는 그대로</b>이고, 옆으로만 길어집니다.'],
-  2:['2안 업종 탭','업종 탭으로 골라 보고, 처음엔 6곳만 보여 줍니다. 모바일은 작은 카드 2열이라 <b>10곳이어도 짧습니다</b>.'],
-  3:['3안 로고 목록 + 큰 카드','계열사가 한 줄씩인 목록입니다. PC는 고른 곳을 오른쪽 큰 카드로, 모바일은 그 줄을 펼쳐 봅니다. <b>한 곳 늘 때 한 줄만 늘어납니다</b>.']
+  0:['3안 지금 크기','처음 보여 드린 3안 그대로입니다. 로고는 PC 40px 높이, 기업명·업종은 15px 한 줄입니다.'],
+  1:['A 크게','로고를 <b>1.4배</b>(PC 56px)로, 기업명·업종을 <b>20px</b>로 키웠습니다. 기업명은 굵게, 업종은 옅게 한 줄에 둡니다.'],
+  2:['B 더 크게','로고 <b>72px</b>, 기업명 <b>28px</b> 굵게, 업종은 기업명 아래 테두리 알약으로 따로 둡니다.'],
+  3:['C 가장 크게','로고 <b>92px</b>, 기업명 <b>38px</b>, 업종 18px. 카드 위쪽을 이름이 꽉 채우고, 설명 글은 조금 줄였습니다.']
 };
 const S={v:1,n:6,d:'pc',cat:'전체',more:false,cur:0};
 const $=id=>document.getElementById(id);
@@ -248,9 +291,9 @@ const PTW='<span class="wm" role="img" aria-label="마루PT"><img src="'+LG+'mar
 const PTC='<span class="ptc" role="img" aria-label="마루PT"><img src="'+LG+'maru-pt-symbol.svg" alt=""><span>마루<b>PT</b></span></span>';
 
 function card(c){
-  if(c.isNew) return '<article class="card new"><div class="mark"><span class="slot">+</span><small>'+esc(c.name)+'</small></div><p>'+esc(c.desc)+'</p><span class="go">자리 예시</span></article>';
+  if(c.isNew) return '<article class="card new"><div class="mark"><span class="slot">+</span><small class="nb"><b>'+esc(c.name)+'</b><span>자리 예시</span></small></div><p>'+esc(c.desc)+'</p><span class="go">자리 예시</span></article>';
   const mark=c.pt?PTW:'<img class="logo" src="'+LG+c.lw+'" alt="'+esc(c.name)+'">';
-  return '<article class="card c-'+c.k+'"><img src="'+IMG+c.img+'" alt="" loading="lazy"><div class="mark">'+mark+'<small>'+esc(c.name)+' · '+esc(c.biz)+'</small></div><p>'+esc(c.desc)+'</p><a class="go" href="'+c.url+'" target="_blank" rel="noopener">사이트 바로가기'+ARROW+'</a>'+(S.v==2?'<a class="tap" href="'+c.url+'" target="_blank" rel="noopener" aria-label="'+esc(c.name)+' 사이트">'+ARROW+'</a>':'')+'</article>';
+  return '<article class="card c-'+c.k+'"><img src="'+IMG+c.img+'" alt="" loading="lazy"><div class="mark">'+mark+'<small class="nb"><b>'+esc(c.name)+'</b><span>'+esc(c.biz)+'</span></small></div><p>'+esc(c.desc)+'</p><a class="go" href="'+c.url+'" target="_blank" rel="noopener">사이트 바로가기'+ARROW+'</a>'+(S.v==2?'<a class="tap" href="'+c.url+'" target="_blank" rel="noopener" aria-label="'+esc(c.name)+' 사이트">'+ARROW+'</a>':'')+'</article>';
 }
 const HEAD=(extra)=>'<div class="wrap"><div class="head"><div><span class="label">Group</span><div class="big"><span>서로 다른 하루를</span><span>같은 마음으로</span><span>지키기 위해</span></div></div>'+(extra||'')+'</div></div>';
 
@@ -283,10 +326,10 @@ function v3(a){
   return HEAD('<p class="cnt">계열사 <b>'+a.length+'곳</b></p>')
    +'<div class="wrap"><div class="split"><div class="list" id="lst">'+groups.map(g=>'<p class="grp">'+esc(g.t)+'</p>'+g.i.map(row).join('')).join('')+'</div><div class="show">'+(S.cur>=0?card(a[S.cur]):'')+'</div></div></div>';
 }
-const V=[v0,v1,v2,v3];
+const V=[v3,v3,v3,v3];
 let base={};
 function render(){
-  const sec=$('sec');sec.className='sec v'+S.v;
+  const sec=$('sec');sec.className='sec v3 sz'+S.v;
   sec.innerHTML=V[S.v](list());
   $('frame').className='frame '+S.d;
   $('dT').textContent=TEXT[S.v][0];$('dP').innerHTML=TEXT[S.v][1];
@@ -330,7 +373,7 @@ function seg(id,key,attr){
 seg('segV','v','v');seg('segN','n','n');seg('segD','d','d');
 // 6곳·10곳 높이 비교값을 미리 구해 둠
 function prime(){const keep={v:S.v,n:S.n,d:S.d,cat:S.cat,cur:S.cur};
-  [0,1,2,3].forEach(v=>['pc','mo'].forEach(d=>{S.v=v;S.d=d;S.n=6;S.cat='전체';S.cur=0;const sec=$('sec');sec.className='sec v'+v;$('frame').className='frame '+d;sec.innerHTML=V[v](list());base[v+d]=sec.offsetHeight}));
+  [0,1,2,3].forEach(v=>['pc','mo'].forEach(d=>{S.v=v;S.d=d;S.n=6;S.cat='전체';S.cur=0;const sec=$('sec');sec.className='sec v3 sz'+v;$('frame').className='frame '+d;sec.innerHTML=V[v](list());base[v+d]=sec.offsetHeight}));
   Object.assign(S,keep);render()}
 window.addEventListener('resize',()=>{base={};prime()});
 document.fonts&&document.fonts.ready.then(prime);
