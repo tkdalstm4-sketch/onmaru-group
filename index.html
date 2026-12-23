@@ -158,8 +158,10 @@
   .aff-show .card{aspect-ratio:auto;height:620px;animation:affIn .45s ease both}
   @keyframes affIn{from{opacity:0}to{opacity:1}}
   /* 로고·업종·설명을 한 묶음으로 카드 세로 가운데에 (버튼은 아래 그대로) */
-  .aff .card{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 40px 96px}
+  .aff .card{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 40px 64px}
   .aff .card .mark,.aff .card p{position:static;left:auto;right:auto}
+  .aff .card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 42% at 50% 46%,rgba(0,0,0,.34),rgba(0,0,0,0) 100%)}
+  .aff .card .mark,.aff .card p{text-shadow:0 1px 12px rgba(0,0,0,.35)}
   .aff .card p{margin-top:28px;max-width:440px}
   .aff .card .mark .logo{height:72px;max-width:78%}
   .aff .card .mark .wm{font-size:68px;gap:16px}
@@ -372,7 +374,7 @@
     .aff .card .mark .logo{height:50px}
     .aff .card .mark .wm{font-size:48px}
     .aff .card .mark small.nb{margin-top:16px;gap:10px}
-    .aff .card{padding:0 22px 84px}
+    .aff .card{padding:0 22px 60px}
     .aff .card p{margin-top:20px}
     .aff .card .mark small.nb span{font-size:13px;height:28px;padding:0 13px}
     .newco{padding:0 0 120px}
