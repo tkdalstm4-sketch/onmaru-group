@@ -87,7 +87,7 @@ img{display:block;max-width:100%}
 /* 1안: 가로 슬라이드 */
 .v1 .rail{margin-top:56px;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(32px,calc((100cqi - 1216px)/2 + 32px));scroll-padding:0 max(32px,calc((100cqi - 1216px)/2 + 32px))}
 .v1 .rail::-webkit-scrollbar{display:none}
-.v1 .rail .card{flex:0 0 clamp(300px,30cqi,380px);scroll-snap-align:start}
+.v1 .rail .card{flex:0 0 clamp(280px,26cqi,330px);scroll-snap-align:start}
 .v1 .rail .card:nth-child(even){margin-top:56px}
 .v1 .foot{margin-top:36px;display:flex;align-items:center;gap:20px}
 .v1 .prog{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
@@ -118,7 +118,7 @@ img{display:block;max-width:100%}
 .v3 .list{max-height:620px;overflow-y:auto;scrollbar-width:thin;padding-right:8px}
 .v3 .grp{font-size:13px;font-weight:700;color:var(--faint);padding:22px 0 8px}
 .v3 .grp:first-child{padding-top:0}
-.v3 .row{width:100%;display:grid;grid-template-columns:150px minmax(0,1fr) 20px;align-items:center;gap:16px;min-height:72px;padding:0 18px;border-top:1px solid var(--line);text-align:left;border-radius:0;position:relative;transition:background .2s}
+.v3 .row{width:100%;display:grid;grid-template-columns:150px minmax(0,1fr) 20px;align-items:center;gap:16px;min-height:66px;padding:0 18px;border-top:1px solid var(--line);text-align:left;border-radius:0;position:relative;transition:background .2s}
 .v3 .row:hover{background:var(--soft)}
 .v3 .row[aria-current=true]{background:var(--soft)}
 .v3 .row[aria-current=true]::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--green)}
@@ -133,7 +133,7 @@ img{display:block;max-width:100%}
 .v3 .row .slot2{width:40px;height:40px;border-radius:50%;border:2px dashed #c5c9ce}
 .v3 .show .card{aspect-ratio:auto;height:620px;animation:fade .45s ease both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.v3 .row .open{display:none}
+.v3 .open{display:none}
 
 /* 모바일 (틀 폭 기준) */
 @container f (max-width:700px){
