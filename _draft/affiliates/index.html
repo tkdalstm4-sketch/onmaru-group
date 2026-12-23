@@ -293,7 +293,7 @@ const PTC='<span class="ptc" role="img" aria-label="마루PT"><img src="'+LG+'ma
 function card(c){
   if(c.isNew) return '<article class="card new"><div class="mark"><span class="slot">+</span><small class="nb"><b>'+esc(c.name)+'</b><span>자리 예시</span></small></div><p>'+esc(c.desc)+'</p><span class="go">자리 예시</span></article>';
   const mark=c.pt?PTW:'<img class="logo" src="'+LG+c.lw+'" alt="'+esc(c.name)+'">';
-  return '<article class="card c-'+c.k+'"><img src="'+IMG+c.img+'" alt="" loading="lazy"><div class="mark">'+mark+'<small class="nb"><b>'+esc(c.name)+'</b><span>'+esc(c.biz)+'</span></small></div><p>'+esc(c.desc)+'</p><a class="go" href="'+c.url+'" target="_blank" rel="noopener">사이트 바로가기'+ARROW+'</a>'+(S.v==2?'<a class="tap" href="'+c.url+'" target="_blank" rel="noopener" aria-label="'+esc(c.name)+' 사이트">'+ARROW+'</a>':'')+'</article>';
+  return '<article class="card c-'+c.k+'"><img src="'+IMG+c.img+'" alt="" loading="lazy"><div class="mark">'+mark+'<small class="nb"><b>'+esc(c.name)+'</b><span>'+esc(c.biz)+'</span></small></div><p>'+esc(c.desc)+'</p><a class="go" href="'+c.url+'" target="_blank" rel="noopener">사이트 바로가기'+ARROW+'</a>'+'</article>';
 }
 const HEAD=(extra)=>'<div class="wrap"><div class="head"><div><span class="label">Group</span><div class="big"><span>서로 다른 하루를</span><span>같은 마음으로</span><span>지키기 위해</span></div></div>'+(extra||'')+'</div></div>';
 
