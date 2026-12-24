@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온마루 그룹 | Every Moment, Feel Good</title>
-<meta name="description" content="하루의 모든 순간을, 기분 좋게. 교육·소셜·항공·보건·헬스를 잇는 온마루 그룹입니다.">
+<meta name="description" content="하루의 모든 순간을, 기분 좋게. 교육·미디어·항공·보건·헬스를 잇는 온마루 그룹입니다.">
 <meta property="og:title" content="온마루 그룹">
 <meta property="og:description" content="Every Moment, Feel Good — 하루의 모든 순간을, 기분 좋게">
 <meta property="og:type" content="website">
@@ -425,6 +425,26 @@
     .fgrid{grid-template-columns:1fr 1fr}
     .fgrid>div:first-child{grid-column:1/-1}
   }
+
+  /* 소식 (News) */
+  .news{padding:40px 0 140px}
+  .news-box{background:#0d0d0d;color:#fff;border-radius:28px;padding:56px}
+  .news-head{margin-bottom:36px}
+  .news-head h2{font-size:clamp(48px,6vw,72px);font-weight:800;line-height:1;letter-spacing:-.02em}
+  .news-head p{margin-top:10px;font-size:20px;color:#bdbdbd}
+  .news-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none}
+  .news-list li{background:#1a1a1a;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:220px}
+  .news-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+  .news-meta b{color:#5fd3a0;font-weight:700}
+  .news-meta time{color:#9a9a9a}
+  .news-list h3{font-size:19px;line-height:1.45;font-weight:700;letter-spacing:-.02em}
+  .news-list p{font-size:14px;line-height:1.55;color:#bdbdbd}
+  @media (max-width:900px){
+    .news{padding:20px 0 90px}
+    .news-box{padding:36px 22px;border-radius:24px}
+    .news-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+    .news-list li{flex:0 0 78%;scroll-snap-align:start;min-height:200px}
+  }
 </style>
 </head>
 <body>
@@ -550,15 +570,15 @@
           <article class="card c-onharu">
             <img src="images/g-onharu.webp" alt="" loading="lazy">
             <div class="mark"><img class="logo" src="images/logos/onharu-white.png" alt="온하루" width="1001" height="232"><small class="nb"><span>교육</span></small></div>
-            <p>유치원과 초등학생을 위한 교육 플랫폼. 센터에서 만나고, 학부모는 웹에서 확인합니다.</p>
+            <p>맞벌이 가정을 위한 유아·초등 방과후 센터. 하교부터 귀가까지 맡고, 학부모는 웹에서 확인합니다.</p>
             <a class="go" href="https://onharu-b1k.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(온하루, 새 탭)</span></a>
           </article>
         </div>
-        <button class="aff-row" type="button" aria-expanded="false" aria-controls="aff-mode"><span class="lg"><img src="images/logos/mode.png" alt="" width="1058" height="240"></span><span class="nm">MODE 매거진<small>소셜</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="aff-row" type="button" aria-expanded="false" aria-controls="aff-mode"><span class="lg"><img src="images/logos/mode.png" alt="" width="1058" height="240"></span><span class="nm">MODE 매거진<small>미디어</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <div class="aff-open" id="aff-mode">
           <article class="card c-mode">
             <img src="images/g-mode.webp" alt="" loading="lazy">
-            <div class="mark"><img class="logo" src="images/logos/mode-white.png" alt="MODE 매거진" width="1058" height="240"><small class="nb"><span>소셜</span></small></div>
+            <div class="mark"><img class="logo" src="images/logos/mode-white.png" alt="MODE 매거진" width="1058" height="240"><small class="nb"><span>미디어</span></small></div>
             <p>모바일에서 읽는 패션 매거진. 월호 25권, 스페셜 12권을 펴냈습니다.</p>
             <a class="go" href="https://mode-magazine.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(MODE 매거진, 새 탭)</span></a>
           </article>
@@ -680,13 +700,13 @@
       <div class="g-grid g4">
         <article class="g-item rv">
           <h3>온하루</h3>
-          <p class="g-slogan">아이의 하루를, 함께 봅니다</p>
-          <p class="g-desc">유치원과 초등학생을 위한 교육 플랫폼입니다. 아이는 센터에서 배우고, 학부모는 웹 페이지에서 그날의 하루를 확인합니다.</p>
+          <p class="g-slogan">퇴근할 때까지, 아이는 온하루에 있어요</p>
+          <p class="g-desc">맞벌이 가정을 위한 유아·초등 방과후 센터입니다. 하교 픽업부터 숙제, 수업, 집 앞 귀가까지 맡고, 학부모는 웹 페이지에서 그날의 하루를 확인합니다.</p>
           <div class="g-mark"><img src="images/logos/onharu.png" alt="온하루 로고" style="height:34px"></div>
         </article>
         <article class="g-item rv" style="--d:.08s">
           <h3>MODE 매거진</h3>
-          <p class="g-slogan">매달 한 권, 하루를 입는 이야기</p>
+          <p class="g-slogan">그달의 기온으로 입는 한 권</p>
           <p class="g-desc">모바일에서 읽는 패션 매거진입니다. 2025년 10월 창간해 월호 25권과 스페셜 12권을 펴냈습니다.</p>
           <div class="g-mark"><img src="images/logos/mode.png" alt="MODE 매거진 로고" style="height:28px"></div>
         </article>
@@ -708,7 +728,7 @@
       <div class="g-grid g3">
         <article class="g-item rv">
           <h3>새봄대학교병원</h3>
-          <p class="g-slogan">아이에게 무섭지 않은 병원</p>
+          <p class="g-slogan">태어나서 열여덟 살까지, 함께 자랍니다</p>
           <p class="g-desc">소아 중점 대학병원입니다. 대학병원의 모습은 그대로 두고, 온마루 의료재단이 대학과 함께 운영합니다.</p>
           <div class="g-mark"><img src="images/logos/saebom-hospital.svg" alt="새봄대학교병원 로고" style="height:32px"></div>
         </article>
@@ -746,6 +766,21 @@
   </section>
 
   <!-- 9. 마무리 -->
+  <!-- 9. News (새 소식은 목록 맨 앞에 li 한 줄씩) -->
+  <section class="news" id="news">
+    <div class="wrap">
+      <div class="news-box rv">
+        <div class="news-head"><h2>News</h2><p>온마루 소식</p></div>
+        <ul class="news-list" aria-label="온마루 소식">
+          <li><div class="news-meta"><b>마루PT</b><time datetime="2026-12">2026.12</time></div><h3>헬스계열 계열사 마루PT 합류</h3><p>새봄대학교병원 물리치료사 세 명이 만든 재활·일반 PT 스튜디오. 1호점은 한결동이에요.</p></li>
+          <li><div class="news-meta"><b>온마루 그룹</b><time datetime="2026-12">2026.12</time></div><h3>그룹 소개 사이트 공개</h3><p>여섯 계열사와 의료재단·학교법인을 한 곳에서 소개해요.</p></li>
+          <li><div class="news-meta"><b>마루에어</b><time datetime="2026-12">2026.12</time></div><h3>마루 포인트 시작</h3><p>탈수록 쌓이는 마루 포인트를 열었어요. 첫 탑승은 두 배로 쌓여요.</p></li>
+          <li><div class="news-meta"><b>새봄</b><time datetime="2026">2026 하반기</time></div><h3>새봄대학교·새봄대학교병원 합류</h3><p>온마루 의료재단과 온마루 학교법인이 대학·병원과 함께 운영해요.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="closing">
     <div class="glow" aria-hidden="true"></div>
     <h2 class="bl">Every Moment,<br>with Onmaru</h2>
