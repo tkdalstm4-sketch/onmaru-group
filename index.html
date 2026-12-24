@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온마루 그룹 | Every Moment, Feel Good</title>
-<meta name="description" content="하루의 모든 순간을, 기분 좋게. 교육·미디어·항공·보건·헬스를 잇는 온마루 그룹입니다.">
+<meta name="description" content="하루의 모든 순간을, 기분 좋게. 교육·미디어·항공·보건·헬스·외식을 잇는 온마루 그룹입니다.">
 <meta property="og:title" content="온마루 그룹">
 <meta property="og:description" content="Every Moment, Feel Good — 하루의 모든 순간을, 기분 좋게">
 <meta property="og:type" content="website">
@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-big-sans@5.2.1/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-small-sans@5.2.1/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kakao-small-sans@5.2.1/700.css">
+<!-- 차담 부분만: 차담 사이트와 같은 고운바탕 (제목) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <style>
   :root{
     --green:#137A54;
@@ -37,6 +39,10 @@
     --maru:#0B285A;
     --marupt:#9E1B32;
     --marupt-black:#111111;
+    --chadam:#C8A64B;
+    --chadam-ink:#3A3122;
+    --chadam-deep:#7A6220;
+    --chadam-cream:#F7F2E4;
     --max:1216px;
     --r:44px;
   }
@@ -215,7 +221,23 @@
   .nc-list a{color:var(--marupt);font-weight:600;text-decoration:underline;text-underline-offset:3px}
   .card .go.soon{cursor:default;opacity:.7;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.08);border-style:dashed}
 
-  /* 4-1. 마루PT 소개 (임시 틀) */
+  /* 차담: 찻물 금빛 #C8A64B + 바탕 #F7F2E4 + 글자 #3A3122 */
+  .c-chadam{--c:var(--chadam-ink)}
+  .card.c-chadam{background:var(--chadam)}
+  .card.c-chadam img{object-position:62% center}
+  .aff .card.c-chadam .mark .logo{height:96px;max-width:none}
+  .aff .card.c-chadam p{text-wrap:balance}
+  .card.c-chadam::after{background:linear-gradient(180deg,rgba(58,49,34,.30) 0%,rgba(58,49,34,.36) 45%,rgba(58,49,34,.66) 74%,var(--chadam-ink) 100%);opacity:1}
+  .cd-font h2,.cd-font h3,.cd-font .g-slogan{font-family:"Gowun Batang","Nanum Myeongjo",serif}
+  .cd-font h2 em{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .cd-font .nc-ph{background:var(--chadam-cream)}
+  .cd-font .nc-photo img{object-position:center}
+  .cd-font .nc-logo{height:52px}
+  .cd-font .nc-name small{color:var(--chadam-deep);border-color:rgba(122,98,32,.4)}
+  .cd-font .nc-list a{color:var(--chadam-deep)}
+  [data-chadam-site][hidden]{display:none!important}
+
+  /* 4-1. 새 계열사 소개 (마루PT, 차담) */
   .newco{padding:40px 0 200px}
   .newco .sec-h em{display:block;margin-top:14px;font-style:normal;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.03em;color:#4e5359}
   .nc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:72px;align-items:start}
@@ -374,6 +396,7 @@
     .aff-open .card{aspect-ratio:4/5;animation:affIn .4s ease both}
     .aff .card .mark .logo{height:50px}
     .aff .card .mark .wm{font-size:48px}
+    .aff .card.c-chadam .mark .logo{height:72px}
     .aff .card .mark small.nb{margin-top:16px;gap:10px}
     .aff .card{padding:0 22px 60px}
     .aff .card p{margin-top:20px}
@@ -382,6 +405,7 @@
     .nc-grid{grid-template-columns:1fr;gap:32px;margin-top:40px}
     .nc-ph{aspect-ratio:4/3}
     .nc-name{font-size:24px}
+    .cd-font .nc-logo{height:44px}
     .nc-list{margin-top:32px}
     .nc-list div{grid-template-columns:90px 1fr;padding:16px 0;font-size:15px}
     .card{aspect-ratio:4/5}
@@ -434,6 +458,12 @@
   .news-head p{margin-top:10px;font-size:20px;color:#bdbdbd}
   .news-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none}
   .news-list li{background:#1a1a1a;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:220px}
+  @media (min-width:901px){
+    /* 소식이 다섯 개면 윗줄 둘, 아랫줄 셋 */
+    .news-list:has(li:first-child:nth-last-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+    .news-list:has(li:first-child:nth-last-child(5)) li{grid-column:span 2}
+    .news-list:has(li:first-child:nth-last-child(5)) li:nth-child(-n+2){grid-column:span 3}
+  }
   .news-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px}
   .news-meta b{color:#5fd3a0;font-weight:700}
   .news-meta time{color:#9a9a9a}
@@ -457,6 +487,7 @@
       <a href="#history">연혁</a>
       <a href="#group">그룹사</a>
       <a href="#marupt">마루PT</a>
+      <a href="#chadam">차담</a>
       <a href="#values">핵심 가치</a>
       <a href="#structure">그룹 안내</a>
       <a href="#leaders">이끄는 사람들</a>
@@ -558,7 +589,7 @@
         <span class="bl" style="--d:.3s">지키기 위해</span>
       </div>
       </div>
-      <p class="aff-cnt rv">계열사 <b id="affCnt">6곳</b></p>
+      <p class="aff-cnt rv">계열사 <b id="affCnt">7곳</b></p>
     </div>
 
     <!-- 계열사 목록 + 큰 카드 (3안). 계열사 추가 = 아래 목록에 버튼 한 줄 + 바로 뒤 aff-open 안에 카드 하나 -->
@@ -599,6 +630,16 @@
             <div class="mark"><img class="logo" src="images/logos/maru-pt-white.png" alt="마루PT" width="1000" height="192"><small class="nb"><span>헬스</span></small></div>
             <p>아프지 않게, 꾸준하게. 새봄대학교병원 물리치료사 세 명이 함께 만든 재활·일반 PT 스튜디오.</p>
             <a class="go" href="https://maru-pt.pages.dev/" target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(마루PT, 새 탭)</span></a>
+          </article>
+        </div>
+        <button class="aff-row" type="button" aria-expanded="false" aria-controls="aff-chadam"><span class="lg"><img class="s" src="images/logos/chadam.png" alt="" width="597" height="240"></span><span class="nm">차담<small>외식</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="aff-open" id="aff-chadam">
+          <article class="card c-chadam">
+            <!-- 사진: chadam 저장소 CD-01(하동 차밭). 같은 이름으로 덮으면 채워짐 -->
+            <img src="images/chadam/CD-01.jpg" alt="" loading="lazy">
+            <div class="mark"><img class="logo" src="images/logos/chadam-white.png" alt="차담" width="597" height="240"><small class="nb"><span>외식</span></small></div>
+            <p>차 한 잔에 이야기 한 모금. <span style="white-space:nowrap">하동·보성·제주</span>의 우리 차를 격식 없이 마시는 카페.</p>
+            <a class="go" data-chadam-site hidden target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(차담, 새 탭)</span></a>
           </article>
         </div>
         <p class="aff-grp">온마루 의료재단 · 온마루 학교법인</p>
@@ -651,6 +692,30 @@
     </div>
   </section>
 
+  <!-- 4-2. 차담 소개 (사진: chadam 저장소 CD-11 매장. 같은 이름으로 덮으면 채워짐) -->
+  <section class="newco cd-font" id="chadam">
+    <div class="wrap">
+      <span class="label rv">New Affiliate</span>
+      <h2 class="sec-h bl">Meet Chadam<em>외식 계열의 새 계열사, 차담</em></h2>
+      <div class="nc-grid">
+        <figure class="nc-ph nc-photo rv"><img src="images/chadam/CD-11.jpg" alt="" width="2000" height="1250" loading="lazy"></figure>
+        <div class="nc-body rv" style="--d:.1s">
+          <h3 class="nc-name"><img class="nc-logo" src="images/logos/chadam.png" alt="차담" width="597" height="240"><small>외식</small></h3>
+          <p class="g-slogan">차 한 잔에 이야기 한 모금</p>
+          <p class="g-desc">하동·보성·제주의 우리 차를 격식 없이, 동네 카페만 한 값에 마시는 카페입니다. 차는 옹기 잔에 담고, 하동 차밭 농부의 한마디를 적은 차 카드를 함께 냅니다.</p>
+          <dl class="nc-list">
+            <div><dt>업종</dt><dd>외식 · 우리 차 카페</dd></div>
+            <!-- 대표: 이름이 정해지면 <div><dt>대표</dt><dd>이름</dd></div> 한 줄 -->
+            <div><dt>시그니처</dt><dd>차담 라떼 (하동 햇차 라떼와 흑임자 크림)</dd></div>
+            <div><dt>1호점</dt><dd>서울 성수동 온마루 본사 1층</dd></div>
+            <div><dt>운영 시간</dt><dd>평일 07:30~21:00<br>토·일 11:00~19:00</dd></div>
+            <div data-chadam-site hidden><dt>사이트</dt><dd><a data-chadam-site hidden target="_blank" rel="noopener"></a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. 와이드 사진 -->
   <div class="wide" aria-hidden="true"><img id="wideImg" src="images/wide.webp" alt="" loading="lazy"></div>
 
@@ -693,11 +758,11 @@
           <h3><img src="images/brand/onmaru-group_wordmark_ko_color.svg" alt="온마루 그룹" width="153" height="30"></h3>
           <p class="g-slogan">하루의 모든 순간을, 기분 좋게</p>
         </div>
-        <p class="g-desc">온마루는 그룹의 지주회사입니다. 지주회사 아래에 온하루, MODE 매거진, 마루에어, 마루PT가 있고, 병원과 학교는 각각 온마루 의료재단과 온마루 학교법인이 맡습니다. 2026년 1월 출범했고, 대표는 백승연입니다.</p>
+        <p class="g-desc">온마루는 그룹의 지주회사입니다. 지주회사 아래에 온하루, MODE 매거진, 마루에어, 마루PT, 차담이 있고, 병원과 학교는 각각 온마루 의료재단과 온마루 학교법인이 맡습니다. 2026년 1월 출범했고, 대표는 백승연입니다.</p>
       </div>
 
       <div class="g-group rv"><span>계열사</span><span>온마루 지주회사</span></div>
-      <div class="g-grid g4">
+      <div class="g-grid g3">
         <article class="g-item rv">
           <h3>온하루</h3>
           <p class="g-slogan">퇴근할 때까지, 아이는 온하루에 있어요</p>
@@ -716,11 +781,17 @@
           <p class="g-desc">‘마루’는 꼭대기, 으뜸을 뜻하는 우리말입니다. A321neo와 보잉 787-9로 가까운 나라를 잇고, 첫 화면 가격을 결제 가격과 똑같이 맞춥니다.</p>
           <div class="g-mark"><img src="images/logos/maru-air.svg" alt="마루에어 로고" style="height:30px"></div>
         </article>
-        <article class="g-item pt-font rv" style="--d:.24s">
+        <article class="g-item pt-font rv">
           <h3>마루PT</h3>
           <p class="g-slogan">아프지 않게, 꾸준하게</p>
           <p class="g-desc">새봄대학교병원 재활치료실 물리치료사 세 명이 공동대표로 함께 만든 재활·일반 PT 스튜디오입니다. 1호점은 한결동에 있습니다.</p>
           <div class="g-mark"><img src="images/logos/maru-pt.png" alt="마루PT 로고" style="height:26px"></div>
+        </article>
+        <article class="g-item cd-font rv" style="--d:.08s">
+          <h3>차담</h3>
+          <p class="g-slogan">차 한 잔에 이야기 한 모금</p>
+          <p class="g-desc">하동·보성·제주의 우리 차를 옹기 잔에 담아 내는 카페입니다. 1호점은 서울 성수동 온마루 본사 1층에 있습니다.</p>
+          <div class="g-mark"><img src="images/logos/chadam.png" alt="차담 로고" style="height:44px"></div>
         </article>
       </div>
 
@@ -772,8 +843,9 @@
       <div class="news-box rv">
         <div class="news-head"><h2>News</h2><p>온마루 소식</p></div>
         <ul class="news-list" aria-label="온마루 소식">
+          <li><div class="news-meta"><b>차담</b><time datetime="2026-12">2026.12</time></div><h3>외식계열 계열사 차담 합류</h3><p>하동·보성·제주의 우리 차를 편하게 마시는 카페. 1호점은 서울 성수동 온마루 본사 1층이에요.</p></li>
           <li><div class="news-meta"><b>마루PT</b><time datetime="2026-12">2026.12</time></div><h3>헬스계열 계열사 마루PT 합류</h3><p>새봄대학교병원 물리치료사 세 명이 만든 재활·일반 PT 스튜디오. 1호점은 한결동이에요.</p></li>
-          <li><div class="news-meta"><b>온마루 그룹</b><time datetime="2026-12">2026.12</time></div><h3>그룹 소개 사이트 공개</h3><p>여섯 계열사와 의료재단·학교법인을 한 곳에서 소개해요.</p></li>
+          <li><div class="news-meta"><b>온마루 그룹</b><time datetime="2026-12">2026.12</time></div><h3>그룹 소개 사이트 공개</h3><p>일곱 계열사와 의료재단·학교법인을 한 곳에서 소개해요.</p></li>
           <li><div class="news-meta"><b>마루에어</b><time datetime="2026-12">2026.12</time></div><h3>마루 포인트 시작</h3><p>탈수록 쌓이는 마루 포인트를 열었어요. 첫 탑승은 두 배로 쌓여요.</p></li>
           <li><div class="news-meta"><b>새봄</b><time datetime="2026">2026 하반기</time></div><h3>새봄대학교·새봄대학교병원 합류</h3><p>온마루 의료재단과 온마루 학교법인이 대학·병원과 함께 운영해요.</p></li>
         </ul>
@@ -794,7 +866,7 @@
       <div><b><img src="images/brand/onmaru-group_horizontal_ko_white.svg" alt="온마루 그룹" width="96" height="22"></b>하루의 모든 순간을, 기분 좋게</div>
       <div>
         <h4>계열사</h4>
-        <ul><li>온하루</li><li>MODE 매거진</li><li>마루에어</li><li>마루PT</li></ul>
+        <ul><li>온하루</li><li>MODE 매거진</li><li>마루에어</li><li>마루PT</li><li>차담</li></ul>
       </div>
       <div>
         <h4>의료재단 · 학교법인</h4>
@@ -806,6 +878,13 @@
 </footer>
 
 <script>
+// 차담 사이트 주소. 넣으면 계열사 카드, 차담 소개, 이끄는 사람들의 바로가기가 함께 켜짐
+var CHADAM_URL='';
+if(CHADAM_URL)[].forEach.call(document.querySelectorAll('[data-chadam-site]'),function(e){
+  e.hidden=false;
+  if(e.tagName==='A'){e.href=CHADAM_URL;if(!e.textContent)e.textContent=CHADAM_URL.replace(/^https?:\/\/|\/$/g,'')}
+});
+
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -909,9 +988,11 @@
     {en:'Kim Roun',who:'김로운',t:'CEO',co:'MODE 매거진',role:'MODE 매거진 대표 · 편집장',say:'옷 이야기를 하지만, 결국은 하루 이야기를 씁니다.',img:'L-03',logo:LG+'mode.png',url:'https://mode-magazine.pages.dev/'},
     {en:'Han Dajeong',who:'한다정',t:'CEO',co:'온하루',role:'온하루 대표',say:'아이의 하루가 궁금한 부모에게, 숨김없이 보여 드립니다.',img:'L-04',logo:LG+'onharu.png',url:'https://onharu-b1k.pages.dev/'},
     {en:'Co-CEOs',who:'한태오 · 정우진 · 최유나',t:'Co-CEO',co:'마루PT',role:'마루PT 공동대표',say:'아프지 않게, 꾸준하게.',img:'L-07',wide:1,logo:LG+'maru-pt.png',url:'https://maru-pt.pages.dev/'},
+    // 차담 대표: en(영문 이름)·who(이름)·say(한마디)를 채우고 images/leaders/L-08-cut.webp를 넣으면 나타남
+    {en:'',who:'',t:'CEO',co:'차담',role:'차담 대표',say:'',img:'L-08',logo:LG+'chadam.png',s:1,url:CHADAM_URL},
     {en:'Jang Eunseo',who:'장은서',t:'Chair',co:'새봄대학교',role:'새봄대학교 이사장',say:'배움이 한 사람의 하루를 바꾸는 곳을 만들겠습니다.',img:'L-05',logo:LG+'saebom-univ.svg',s:1,url:'https://saebom-university.pages.dev/'},
     {en:'Lee Seoha',who:'이서하',t:'Director',co:'새봄대학교병원',role:'새봄대학교병원 원장',say:'아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다.',img:'L-06',logo:LG+'saebom-hospital.svg',s:1,url:'https://saebom-hospital.pages.dev/'}
-  ];
+  ].filter(function(p){return p.en&&p.who&&p.say});
   var $=function(id){return document.getElementById(id)};
   var band=$('lband');if(!band)return;
   var nm=$('lName'),card=$('lCard'),ph=$('lPhoto'),img=$('lImg'),row=$('lRow'),i=0,busy=false,auto=null;
