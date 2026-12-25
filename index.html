@@ -224,10 +224,10 @@
   /* 차담: 찻물 금빛 #C8A64B + 바탕 #F7F2E4 + 글자 #3A3122 */
   .c-chadam{--c:var(--chadam-ink)}
   .card.c-chadam{background:var(--chadam)}
-  .card.c-chadam img{object-position:62% center}
+  .card.c-chadam img{object-position:center}
   .aff .card.c-chadam .mark .logo{height:96px;max-width:none}
   .aff .card.c-chadam p{text-wrap:balance}
-  .card.c-chadam::after{background:linear-gradient(180deg,rgba(58,49,34,.30) 0%,rgba(58,49,34,.36) 45%,rgba(58,49,34,.66) 74%,var(--chadam-ink) 100%);opacity:1}
+  .card.c-chadam::after{background:linear-gradient(180deg,rgba(46,38,24,.16) 0%,rgba(46,38,24,.42) 30%,rgba(46,38,24,.42) 60%,rgba(46,38,24,.52) 80%,rgba(46,38,24,.86) 100%);opacity:1}
   .cd-font h2,.cd-font h3,.cd-font .g-slogan{font-family:"Gowun Batang","Nanum Myeongjo",serif}
   .cd-font h2 em{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
   .cd-font .nc-ph{background:var(--chadam-cream)}
@@ -635,8 +635,8 @@
         <button class="aff-row" type="button" aria-expanded="false" aria-controls="aff-chadam"><span class="lg"><img class="s" src="images/logos/chadam.png" alt="" width="597" height="240"></span><span class="nm">차담<small>외식</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <div class="aff-open" id="aff-chadam">
           <article class="card c-chadam">
-            <!-- 사진: chadam 저장소 CD-01(하동 차밭). 같은 이름으로 덮으면 채워짐 -->
-            <img src="images/chadam/CD-01.jpg" alt="" loading="lazy">
+            <!-- 사진: CD-01(하동 차밭)에서 카드 자리만 자르고 그룹 톤으로 보정 -->
+            <img src="images/g-chadam.webp" alt="" loading="lazy">
             <div class="mark"><img class="logo" src="images/logos/chadam-white.png" alt="차담" width="597" height="240"><small class="nb"><span>외식</span></small></div>
             <p>차 한 잔에 이야기 한 모금. <span style="white-space:nowrap">하동·보성·제주</span>의 우리 차를 격식 없이 마시는 카페.</p>
             <a class="go" data-chadam-site hidden target="_blank" rel="noopener">사이트 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr">(차담, 새 탭)</span></a>
@@ -692,17 +692,17 @@
     </div>
   </section>
 
-  <!-- 4-2. 차담 소개 (사진: chadam 저장소 CD-11 매장. 같은 이름으로 덮으면 채워짐) -->
+  <!-- 4-2. 차담 소개 (사진: CD-11 매장. PC는 세로 4:5, 휴대폰은 가로 4:3으로 바가 가운데 오게 자름) -->
   <section class="newco cd-font" id="chadam">
     <div class="wrap">
       <span class="label rv">New Affiliate</span>
       <h2 class="sec-h bl">Meet Chadam<em>외식 계열의 새 계열사, 차담</em></h2>
       <div class="nc-grid">
-        <figure class="nc-ph nc-photo rv"><img src="images/chadam/CD-11.jpg" alt="" width="2000" height="1250" loading="lazy"></figure>
+        <figure class="nc-ph nc-photo rv"><picture><source media="(max-width:900px)" srcset="images/chadam-cd11-m.webp" width="1200" height="900"><img src="images/chadam-cd11.webp" alt="흙벽 앞 나무 바와 옹기 잔 선반에 늦은 오후 햇빛이 드는 차담 1호점" width="900" height="1125" loading="lazy"></picture></figure>
         <div class="nc-body rv" style="--d:.1s">
           <h3 class="nc-name"><img class="nc-logo" src="images/logos/chadam.png" alt="차담" width="597" height="240"><small>외식</small></h3>
           <p class="g-slogan">차 한 잔에 이야기 한 모금</p>
-          <p class="g-desc">하동·보성·제주의 우리 차를 격식 없이, 동네 카페만 한 값에 마시는 카페입니다. 차는 옹기 잔에 담고, 하동 차밭 농부의 한마디를 적은 차 카드를 함께 냅니다.</p>
+          <p class="g-desc">하동 차밭 농부의 이야기를 차 한 잔에 담아 내는 카페입니다. 잔마다 농부의 한마디를 적은 차 카드가 함께 나오고, 보성과 제주의 차도 맛볼 수 있습니다.</p>
           <dl class="nc-list">
             <div><dt>업종</dt><dd>외식 · 우리 차 카페</dd></div>
             <!-- 대표: 이름이 정해지면 <div><dt>대표</dt><dd>이름</dd></div> 한 줄 -->
@@ -988,7 +988,7 @@ if(CHADAM_URL)[].forEach.call(document.querySelectorAll('[data-chadam-site]'),fu
     {en:'Kim Roun',who:'김로운',t:'CEO',co:'MODE 매거진',role:'MODE 매거진 대표 · 편집장',say:'옷 이야기를 하지만, 결국은 하루 이야기를 씁니다.',img:'L-03',logo:LG+'mode.png',url:'https://mode-magazine.pages.dev/'},
     {en:'Han Dajeong',who:'한다정',t:'CEO',co:'온하루',role:'온하루 대표',say:'아이의 하루가 궁금한 부모에게, 숨김없이 보여 드립니다.',img:'L-04',logo:LG+'onharu.png',url:'https://onharu-b1k.pages.dev/'},
     {en:'Co-CEOs',who:'한태오 · 정우진 · 최유나',t:'Co-CEO',co:'마루PT',role:'마루PT 공동대표',say:'아프지 않게, 꾸준하게.',img:'L-07',wide:1,logo:LG+'maru-pt.png',url:'https://maru-pt.pages.dev/'},
-    // 차담 대표: en(영문 이름)·who(이름)·say(한마디)를 채우고 images/leaders/L-08-cut.webp를 넣으면 나타남
+    // 차담 대표: en(영문 이름)·who(이름)·say(한마디)를 채우면 나타남 (사진 L-08-cut.webp는 준비됨)
     {en:'',who:'',t:'CEO',co:'차담',role:'차담 대표',say:'',img:'L-08',logo:LG+'chadam.png',s:1,url:CHADAM_URL},
     {en:'Jang Eunseo',who:'장은서',t:'Chair',co:'새봄대학교',role:'새봄대학교 이사장',say:'배움이 한 사람의 하루를 바꾸는 곳을 만들겠습니다.',img:'L-05',logo:LG+'saebom-univ.svg',s:1,url:'https://saebom-university.pages.dev/'},
     {en:'Lee Seoha',who:'이서하',t:'Director',co:'새봄대학교병원',role:'새봄대학교병원 원장',say:'아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다.',img:'L-06',logo:LG+'saebom-hospital.svg',s:1,url:'https://saebom-hospital.pages.dev/'}
