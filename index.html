@@ -304,7 +304,7 @@
   .l-photo.lwide{top:27%;height:66%}
   .l-photo.on{opacity:1;transition-delay:.4s}
   /* 사진 아래쪽만 짧게 흐려짐. 윤하람 대표의 옹기 잔(사진 높이 74~83%)이 보이는 정도 */
-  .l-photo img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);--fade:linear-gradient(#000 80%,rgba(0,0,0,.72) 88%,rgba(0,0,0,.28) 95%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+  .l-photo img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);--fade:linear-gradient(#000 80%,rgba(0,0,0,.72) 88%,rgba(0,0,0,.28) 95%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade);-webkit-mask-composite:source-in;mask-composite:intersect}
   .l-info{position:absolute;left:max(calc((100% - var(--max))/2 + 32px),32px);bottom:56px;z-index:4;display:flex;flex-direction:column;gap:16px}
   /* 화면이 좁아 사진과 소개 글이 겹칠 때 글 뒤를 밝게 */
   @media (min-width:901px) and (max-width:1240px){.l-info::before{content:"";position:absolute;inset:-28px -48px -56px -32px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#fff 62%,rgba(255,255,255,0));-webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}}
