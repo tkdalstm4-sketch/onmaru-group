@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><style>body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:6px}div{overflow:hidden}iframe{border:0;transform-origin:0 0;background:#fff}</style>
-<script>
+<body><script>
 const q=new URLSearchParams(location.search),W=+q.get('w')||390,H=+q.get('h')||860,S=+q.get('s')||.5,only=q.get('n');
 (only?only.split(',').map(Number):[1,2,3,4,5,6,7,8]).forEach(n=>{const d=document.createElement('div'),f=document.createElement('iframe');d.style.cssText=`width:${W*S}px;height:${H*S}px`;f.style.cssText=`width:${W}px;height:${H}px;transform:scale(${S})`;
 f.onload=()=>setTimeout(()=>{const w=f.contentWindow,o=f.contentDocument,b=o.querySelector('#lband');w.setInterval=()=>0;b.scrollIntoView({block:'end',behavior:'instant'});
