@@ -1,6 +1,7 @@
 <!doctype html><meta charset=utf-8><style>body{margin:0;display:flex;gap:10px;background:#888}iframe{border:0;width:390px;height:844px;background:#fff}</style>
-<iframe src="/index.html#group"></iframe><iframe src="/index.html#chadam"></iframe><iframe src="/index.html#leaders"></iframe>
-<script>onload=()=>setTimeout(()=>{[...document.querySelectorAll('iframe')].forEach((f,i)=>{const d=f.contentDocument;d.querySelectorAll('.rv,.bl').forEach(e=>e.classList.add('in'));
-if(i==0){d.querySelector('[aria-controls=aff-chadam]').click();setTimeout(()=>d.querySelector('[aria-controls=aff-chadam]').scrollIntoView({block:'center'}),300)}
-if(i==2){d.querySelector('#lband').scrollIntoView();const g=d.querySelector('#lImg');const u='/images/leaders/L-08-cut.webp';g.src=u;setInterval(()=>{if(!g.src.endsWith(u))g.src=u},50)}
+<iframe src="/index.html#group"></iframe><iframe src="/index.html#leaders"></iframe><iframe src="/index.html#leaders" style="width:360px;height:740px"></iframe>
+<script>onload=()=>setTimeout(()=>{[...document.querySelectorAll('iframe')].forEach((f,i)=>{const w=f.contentWindow,d=f.contentDocument;d.querySelectorAll('.rv,.bl').forEach(e=>e.classList.add('in'));
+if(i==0){d.querySelector('[aria-controls=aff-chadam]').click();setTimeout(()=>d.querySelector('#aff-chadam').scrollIntoView({block:'center'}),300)}
+else{const b=d.querySelector('#lband');b.scrollIntoView({block:'end'});w.scrollBy(0,40);let n=0;const t=setInterval(()=>{if(d.querySelector('#lCur').textContent=='6'){clearInterval(t);w.setInterval=()=>0;for(let k=1;k<9999;k++)w.clearInterval(k);return}
+b.dispatchEvent(new w.PointerEvent('pointerdown',{clientX:300}));b.dispatchEvent(new w.PointerEvent('pointerup',{clientX:100}))},800)}
 })},1500)</script>
