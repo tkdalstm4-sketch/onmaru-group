@@ -705,7 +705,7 @@
           <p class="g-desc">하동 차밭 농부의 이야기를 차 한 잔에 담아 내는 카페입니다. 잔마다 농부의 한마디를 적은 차 카드가 함께 나오고, 보성과 제주의 차도 맛볼 수 있습니다.</p>
           <dl class="nc-list">
             <div><dt>업종</dt><dd>외식 · 우리 차 카페</dd></div>
-            <!-- 대표: 이름이 정해지면 <div><dt>대표</dt><dd>이름</dd></div> 한 줄 -->
+            <div><dt>대표</dt><dd>윤하람</dd></div>
             <div><dt>시그니처</dt><dd>차담 라떼 (하동 햇차 라떼와 흑임자 크림)</dd></div>
             <div><dt>1호점</dt><dd>서울 성수동 온마루 본사 1층</dd></div>
             <div><dt>운영 시간</dt><dd>평일 07:30~21:00<br>토·일 11:00~19:00</dd></div>
@@ -823,7 +823,7 @@
       <p class="l-name" id="lName" role="img" aria-label="Baek Seungyeon"></p>
       <div class="l-photo" id="lPhoto"><img id="lImg" src="images/leaders/L-01-cut.webp?v=2" alt="백승연 온마루 그룹 대표"></div>
       <div class="l-info">
-        <div class="l-ctrl"><b id="lCur">1</b><span>· <i id="lTot" style="font-style:normal">7</i></span></div>
+        <div class="l-ctrl"><b id="lCur">1</b><span>· <i id="lTot" style="font-style:normal">8</i></span></div>
         <div class="l-card" id="lCard" aria-live="polite">
           <div class="an tag" style="--d:.2s" id="lTag"></div>
           <p class="say an" style="--d:.4s" id="lSay">서로 다른 하루를 맡아도, 지키는 마음은 하나여야 합니다.</p>
@@ -988,11 +988,10 @@ if(CHADAM_URL)[].forEach.call(document.querySelectorAll('[data-chadam-site]'),fu
     {en:'Kim Roun',who:'김로운',t:'CEO',co:'MODE 매거진',role:'MODE 매거진 대표 · 편집장',say:'옷 이야기를 하지만, 결국은 하루 이야기를 씁니다.',img:'L-03',logo:LG+'mode.png',url:'https://mode-magazine.pages.dev/'},
     {en:'Han Dajeong',who:'한다정',t:'CEO',co:'온하루',role:'온하루 대표',say:'아이의 하루가 궁금한 부모에게, 숨김없이 보여 드립니다.',img:'L-04',logo:LG+'onharu.png',url:'https://onharu-b1k.pages.dev/'},
     {en:'Co-CEOs',who:'한태오 · 정우진 · 최유나',t:'Co-CEO',co:'마루PT',role:'마루PT 공동대표',say:'아프지 않게, 꾸준하게.',img:'L-07',wide:1,logo:LG+'maru-pt.png',url:'https://maru-pt.pages.dev/'},
-    // 차담 대표: en(영문 이름)·who(이름)·say(한마디)를 채우면 나타남 (사진 L-08-cut.webp는 준비됨)
-    {en:'',who:'',t:'CEO',co:'차담',role:'차담 대표',say:'',img:'L-08',logo:LG+'chadam.png',s:1,url:CHADAM_URL},
+    {en:'Yoon Haram',who:'윤하람',t:'CEO',co:'차담',role:'차담 대표',say:'하동 농부가 들인 시간을, 한 잔에 그대로 담겠습니다.',img:'L-08',logo:LG+'chadam.png',s:1,url:CHADAM_URL},
     {en:'Jang Eunseo',who:'장은서',t:'Chair',co:'새봄대학교',role:'새봄대학교 이사장',say:'배움이 한 사람의 하루를 바꾸는 곳을 만들겠습니다.',img:'L-05',logo:LG+'saebom-univ.svg',s:1,url:'https://saebom-university.pages.dev/'},
     {en:'Lee Seoha',who:'이서하',t:'Director',co:'새봄대학교병원',role:'새봄대학교병원 원장',say:'아이가 병원에 오는 날도, 무섭지 않은 하루여야 합니다.',img:'L-06',logo:LG+'saebom-hospital.svg',s:1,url:'https://saebom-hospital.pages.dev/'}
-  ].filter(function(p){return p.en&&p.who&&p.say});
+  ];
   var $=function(id){return document.getElementById(id)};
   var band=$('lband');if(!band)return;
   var nm=$('lName'),card=$('lCard'),ph=$('lPhoto'),img=$('lImg'),row=$('lRow'),i=0,busy=false,auto=null;
