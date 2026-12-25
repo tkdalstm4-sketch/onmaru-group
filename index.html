@@ -879,7 +879,7 @@
 
 <script>
 // 차담 사이트 주소. 넣으면 계열사 카드, 차담 소개, 이끄는 사람들의 바로가기가 함께 켜짐
-var CHADAM_URL='';
+var CHADAM_URL='https://chadam.pages.dev/';
 if(CHADAM_URL)[].forEach.call(document.querySelectorAll('[data-chadam-site]'),function(e){
   e.hidden=false;
   if(e.tagName==='A'){e.href=CHADAM_URL;if(!e.textContent)e.textContent=CHADAM_URL.replace(/^https?:\/\/|\/$/g,'')}
